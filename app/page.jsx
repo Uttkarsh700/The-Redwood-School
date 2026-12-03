@@ -3,6 +3,7 @@ import SalaryGrowthCard from "@/components/ui/salary-growth-card";
 import { AnalyticsBento } from "@/components/ui/analytics-bento";
 import { ProgramsSection } from "@/components/ui/programs-section";
 import { RedwoodExperience } from "@/components/ui/redwood-experience";
+import { ProjectShowcase } from "@/components/ui/project-showcase";
 import styles from "./hero.module.css";
 
 const trend = "M1 54 L8 52 13 50 17 51 22 49 28 49 33 47 38 47 43 44 49 44 54 42 59 41 64 38 69 36 74 36 79 32 83 31 89 27 94 26 99 22 104 21 109 18 114 18 118 19 123 15 128 10 133 8 138 3 143 1";
@@ -49,6 +50,7 @@ export default function HomePage() {
       <AnalyticsBento />
       <ProgramsSection />
       <RedwoodExperience />
+      <ProjectShowcase />
     </main>
   );
 }

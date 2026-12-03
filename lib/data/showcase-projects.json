@@ -1,0 +1,133 @@
+[
+  {
+    "number": "01",
+    "title": "Real-time conversational AI voice agent",
+    "specialization": "Applied AI Engineering",
+    "industry": "Customer Experience & Automation",
+    "description": "Build a real-time voice AI agent capable of understanding natural conversations, responding intelligently, accessing external tools, and automating customer support interactions.",
+    "tools": [
+      "Python",
+      "LiveKit",
+      "WebRTC",
+      "LLMs",
+      "FastAPI",
+      "Docker"
+    ]
+  },
+  {
+    "number": "02",
+    "title": "Multimodal document intelligence system",
+    "specialization": "Generative AI & Multimodal AI",
+    "industry": "Enterprise Automation",
+    "description": "Develop an intelligent document processing system that extracts, interprets, and analyzes information from PDFs, invoices, images, tables, and charts using multimodal AI and retrieval-augmented generation.",
+    "tools": [
+      "Python",
+      "Vision LLMs",
+      "OCR",
+      "RAG",
+      "LangChain",
+      "Vector Databases"
+    ]
+  },
+  {
+    "number": "03",
+    "title": "AI-powered financial research and market analysis",
+    "specialization": "Applied AI Engineering & Financial Intelligence",
+    "industry": "Financial Technology",
+    "description": "Engineer an AI-powered financial research assistant that analyzes market data, interprets financial reports, retrieves relevant information, and generates evidence-backed market insights.",
+    "tools": [
+      "Python",
+      "Financial APIs",
+      "Pandas",
+      "LLMs",
+      "RAG",
+      "Plotly",
+      "FastAPI"
+    ]
+  },
+  {
+    "number": "04",
+    "title": "Multi-agent research assistant with source verification",
+    "specialization": "Agentic AI Engineering",
+    "industry": "Research & Enterprise Intelligence",
+    "description": "Build a collaborative multi-agent system that autonomously researches complex topics, evaluates information from multiple sources, cross-verifies findings, and generates structured reports with traceable citations.",
+    "tools": [
+      "Python",
+      "LangGraph",
+      "MCP",
+      "Tavily",
+      "LLMs",
+      "PostgreSQL",
+      "Docker"
+    ]
+  },
+  {
+    "number": "05",
+    "title": "Intelligent financial fraud detection system",
+    "specialization": "Data Science & Machine Learning",
+    "industry": "Banking & Financial Security",
+    "description": "Develop an explainable machine learning system that identifies suspicious transactions, detects behavioral anomalies, assigns risk scores, and supports data-driven fraud investigation.",
+    "tools": [
+      "Python",
+      "SQL",
+      "XGBoost",
+      "Scikit-learn",
+      "SHAP",
+      "FastAPI"
+    ]
+  },
+  {
+    "number": "06",
+    "title": "Predictive demand forecasting and inventory optimization",
+    "specialization": "Data Science & Predictive Analytics",
+    "industry": "Retail & Supply Chain",
+    "description": "Build a predictive intelligence system that analyzes historical sales, forecasts future product demand, identifies seasonal patterns, and recommends inventory decisions to improve operational efficiency.",
+    "tools": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "XGBoost",
+      "Prophet",
+      "Power BI"
+    ]
+  },
+  {
+    "number": "07",
+    "title": "Retail business intelligence and customer analytics",
+    "specialization": "Data Analytics & AI",
+    "industry": "Retail & E-commerce",
+    "description": "Develop an end-to-end analytics solution that transforms transactional data into actionable insights across revenue, profitability, customer behavior, product performance, and business growth.",
+    "tools": [
+      "Excel",
+      "SQL",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Tableau"
+    ]
+  },
+  {
+    "number": "08",
+    "title": "Enterprise AI knowledge assistant with intelligent document retrieval",
+    "specialization": "Applied AI Engineering & RAG",
+    "industry": "Enterprise Knowledge Management",
+    "description": "Build an enterprise-grade AI assistant that retrieves knowledge from organizational documents, understands contextual queries, generates answers with verifiable citations, and supports intelligent information discovery with role-based access.",
+    "tools": ["Python", "LangChain", "LLMs", "RAG", "Pinecone", "FastAPI", "Docker"]
+  },
+  {
+    "number": "09",
+    "title": "Computer vision system for automated industrial defect detection",
+    "specialization": "Deep Learning & Computer Vision",
+    "industry": "Manufacturing & Industrial Automation",
+    "description": "Develop an intelligent computer vision system that analyzes product images, detects manufacturing defects, classifies anomalies, and supports automated quality control through real-time visual inspection.",
+    "tools": ["Python", "PyTorch", "YOLO", "OpenCV", "CNN", "FastAPI"]
+  },
+  {
+    "number": "10",
+    "title": "AI-powered autonomous data analytics and reporting agent",
+    "specialization": "Agentic AI & Data Analytics",
+    "industry": "Business Intelligence & Enterprise Automation",
+    "description": "Engineer an AI data analyst that understands natural-language business questions, generates and validates SQL queries, analyzes complex datasets, creates interactive visualizations, and automatically produces evidence-backed business reports.",
+    "tools": ["Python", "LangGraph", "LLMs", "PostgreSQL", "Pandas", "Plotly", "Docker"]
+  }
+]
