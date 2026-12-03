@@ -1,0 +1,56 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --animate-blob: blob 5s linear infinite;
+
+  @keyframes blob {
+    0%, 100% { transform: translate(-100%, -100%); }
+    25% { transform: translate(0%, -100%); }
+    50% { transform: translate(0%, 0%); }
+    75% { transform: translate(-100%, 0%); }
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #0b0b0b;
+  font-family: Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1680px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.site-header {
+  padding: 1.35cqw 5.55%;
+}
+
+/* Frame the logo in the supplied SVG, which also contains header controls. */
+.brand {
+  width: clamp(148px, 11.7cqw, 197px);
+  aspect-ratio: 118 / 47;
+  overflow: hidden;
+}
+
+.brand img {
+  display: block;
+  width: 288.1356%;
+  height: auto;
+  transform: translate(-1.7647%, -14.6667%);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding: 22px 6%;
+  }
+}
