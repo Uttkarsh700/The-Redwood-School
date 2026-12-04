@@ -1,0 +1,12 @@
+.page { max-width:790px; margin:0 auto; padding:clamp(40px,6vw,90px) 6% 80px; box-sizing:content-box; }
+.label { font:550 12px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.12em; color:#595a56; }
+.page h1 { font-size:clamp(38px,4.4vw,66px); letter-spacing:-.06em; line-height:1.03; margin:14px 0 20px; }
+.page p:not(.label) { font-size:17px; line-height:1.65; color:#424440; }
+.page .intro { max-width:60ch; }
+.page h2 { margin:36px 0 8px; font-size:clamp(22px,2vw,30px); letter-spacing:-.04em; }
+.page footer { display:flex; flex-wrap:wrap; gap:24px; margin-top:36px; border-top:1px solid #deded9; padding-top:22px; }
+.page a { color:#1b1d19; text-underline-offset:4px; }
+.cover { width:100%; height:auto; aspect-ratio:2.25; object-fit:cover; border-radius:10px; margin:16px 0 2px; }
+.guideList { margin-top:64px; }
+.guideList a { display:flex; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px solid #deded9; text-decoration:none; }
+.guideList a:hover { text-decoration:underline; }

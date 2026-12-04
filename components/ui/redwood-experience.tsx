@@ -132,7 +132,7 @@ export function RedwoodExperience() {
             {lesson.tool !== "python" && <p className={s.solution}>{lesson.choices[lesson.answer]}</p>}
           </div></div>)}</div></div>
         </article>
-        <article className={s.career}><h3>Your portfolio, profile, and next application.</h3>
+        <article id="career-support" className={s.career}><h3>Your portfolio, profile, and next application.</h3>
           <div className={s.stackCards}>
             <div className={s.paper}><Logo name="github" /><span><b>{career[2]}</b><small>Project portfolio</small></span></div>
             <div className={s.paper}><Logo name="linkedin" /><span><b>{career[0]}</b><small>LinkedIn optimization · Featured case study</small></span></div>

@@ -1,0 +1,26 @@
+.header { position:relative; z-index:20; display:flex; align-items:center; gap:clamp(12px,2vw,36px); padding:1.35cqw 5.55%; background:white; }
+.header button { font:inherit; cursor:pointer; }
+.header :is(button,a):focus-visible { outline:2px solid #bb3539; outline-offset:3px; }
+.nav { display:flex; gap:clamp(4px,1.4vw,22px); align-items:center; margin-left:auto; }
+.group { position:relative; }
+.group>button,.toggle { border:0; color:#191919; background:transparent; }
+.group>button { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 8px; font-size:clamp(15px,1.18vw,19px); font-weight:540; letter-spacing:-.025em; }
+.group>button svg { transition:transform .18s; }
+.group>button[aria-expanded=true] svg { transform:rotate(180deg); }
+.dropdown { position:absolute; top:100%; left:0; min-width:208px; margin:0; padding:6px; list-style:none; border:1px solid #e3e3df; border-radius:12px; background:#fff; box-shadow:0 10px 32px #12121214; }
+.dropdown a { display:block; padding:11px 13px; color:#222; text-decoration:none; border-radius:7px; font-size:15px; }
+.dropdown a:is(:hover,:focus-visible) { background:#f3f3ef; }
+.header .cta { padding:13px clamp(19px,2vw,35px); border:0; border-radius:12px; color:white; background:#171717; font-size:clamp(15px,1.18vw,19px); font-weight:580; letter-spacing:-.025em; text-decoration:none; white-space:nowrap; }
+.cta:hover { background:#323232; }
+.toggle { display:none; }
+@media(max-width:800px) {
+  .header { padding:17px 5%; gap:7px; }
+  .header :global(.brand) { width:clamp(112px,28vw,148px); }
+  .toggle { display:grid; place-items:center; width:44px; height:44px; margin-left:auto; }
+  .header .cta { padding:12px 15px; border-radius:9px; font-size:14px; }
+  .nav { display:none; position:absolute; inset:100% 0 auto; margin:0; padding:8px 5% 16px; background:white; border-bottom:1px solid #ddd; box-shadow:0 14px 20px #0000000b; }
+  .nav[data-open=true] { display:block; }
+  .group>button { width:100%; font-size:17px; padding:12px 4px; }
+  .dropdown { position:static; padding:0 0 6px 8px; background:transparent; border:0; box-shadow:none; }
+}
+@media(prefers-reduced-motion:reduce) { .group>button svg { transition:none; } }

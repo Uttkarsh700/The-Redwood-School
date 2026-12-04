@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import styles from "./programs-section.module.css";
 
 const filters = ["All programs", "For beginners", "For tech professionals"] as const;
@@ -40,6 +40,18 @@ export function ProgramsSection() {
   const [filter, setFilter] = useState<Filter>("All programs");
   const [expanded, setExpanded] = useState("");
   const id = useId();
+  useEffect(() => {
+    function openLinkedProgram() {
+      const program = programs.find(item => location.hash === "#program-" + item.id);
+      if (!program) return;
+      setFilter("All programs");
+      setExpanded(program.id);
+      requestAnimationFrame(() => document.getElementById("program-" + program.id)?.scrollIntoView());
+    }
+    openLinkedProgram();
+    window.addEventListener("hashchange", openLinkedProgram);
+    return () => window.removeEventListener("hashchange", openLinkedProgram);
+  }, []);
   return <section id="programs" className={styles.section} aria-labelledby="programs-title">
     <div className={styles.panel}>
       <header className={styles.header}>
@@ -55,7 +67,7 @@ export function ProgramsSection() {
         {programs.filter(p => filter === "All programs" || p.audience === filter).map(p => {
           const open = expanded === p.id;
           const button = id + "-program-" + p.id;
-          return <div key={p.id} className={styles.entry} data-open={open}>
+          return <div key={p.id} id={"program-" + p.id} className={styles.entry} data-open={open}>
             <button type="button" id={button} className={styles.row} aria-label={p.name + (open ? ", hide details" : ", see details")}
               aria-controls={button + "-details"} aria-expanded={open} onClick={() => setExpanded(open ? "" : p.id)}>
               <span className={styles.index}>{p.id}</span>

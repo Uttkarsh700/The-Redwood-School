@@ -1,0 +1,39 @@
+.section { background:#fff; color:#191a18; }
+.companyBand,.network { width:min(90%,1440px); margin-inline:auto; }
+.companyBand { padding:clamp(46px,6vw,100px) 0 clamp(32px,4vw,68px); }
+.bandHeader { max-width:clamp(22rem,64vw,60rem); text-wrap:balance; }
+.section h2 { margin:0; font-size:clamp(37px,4.1vw,68px); line-height:1.01; font-weight:600; letter-spacing:-.06em; }
+.viewport { margin-top:clamp(20px,3vw,42px); overflow:hidden; }
+.logos { display:flex; touch-action:pan-y pinch-zoom; padding:0; margin:0; list-style:none; }
+.logos li { flex:0 0 clamp(154px,17%,244px); min-width:0; padding-right:8px; }
+.logoTile { height:clamp(80px,7vw,112px); border-radius:8px; background:#f4f4f0; display:flex; align-items:center; justify-content:center; gap:8px; }
+.logoTile img { width:24px; height:24px; object-fit:contain; }
+.logoTile strong { font-size:clamp(17px,1.55vw,25px); font-weight:620; letter-spacing:-.05em; }
+.logoTile .wordmark { width:77px; height:50px; }
+.logoTile .deloitte { font-weight:750; }
+.deloitte span { color:#86bc25; }
+.network { padding:clamp(28px,4vw,58px) 0 clamp(44px,5vw,85px); border-top:1px solid #dedfd9; }
+.networkHead { text-align:center; }
+.networkHead p { margin:0 0 12px; color:#676a62; font:550 11px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.14em; }
+.networkHead h2 { font-size:clamp(32px,3.4vw,55px); }
+.atlas { max-width:1050px; margin:22px auto 0; position:relative; }
+.map { width:100%; display:block; height:auto; overflow:visible; }
+.map image { opacity:.76; }
+.route { transition:opacity .22s ease; pointer-events:none; }
+.route[data-muted=true] { opacity:.18; }
+.place { cursor:pointer; }
+.place:focus-visible { outline:none; }
+.place:focus-visible .hit { stroke:#9a3531; stroke-width:1.25; }
+.place text { font:600 10px/1 system-ui,sans-serif; fill:#30352e; stroke:white; stroke-width:4px; paint-order:stroke; pointer-events:none; }
+.place[data-selected=true] text { fill:#a2322f; }
+.halo { transition:r .25s; }
+.viewport:focus-visible { outline:2px solid #9a3531; outline-offset:-2px; }
+@media(max-width:650px) {
+  .companyBand,.network { width:92%; }
+  .logos li { flex-basis:150px; }
+  .atlas { margin-top:20px; }
+  .place text { font-size:16px; }
+  .place:not([data-selected=true]):not(:focus-visible) text { display:none; }
+  .hit { r:20px; }
+}
+@media(prefers-reduced-motion:reduce) { .halo,.route { transition:none; } }

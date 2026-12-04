@@ -31,10 +31,6 @@ body {
   container-type: inline-size;
 }
 
-.site-header {
-  padding: 1.35cqw 5.55%;
-}
-
 /* Frame the logo in the supplied SVG, which also contains header controls. */
 .brand {
   width: clamp(148px, 11.7cqw, 197px);
@@ -49,8 +45,3 @@ body {
   transform: translate(-1.7647%, -14.6667%);
 }
 
-@media (max-width: 720px) {
-  .site-header {
-    padding: 22px 6%;
-  }
-}

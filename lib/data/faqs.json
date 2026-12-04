@@ -1,0 +1,177 @@
+[
+  {
+    "category": "General",
+    "question": "What is The Redwood School?",
+    "answer": "The Redwood School is an education platform focused on modern technology, data, and artificial intelligence. Our approach brings together structured learning, practical projects, personalized instruction, and professional development to help learners build meaningful technical capabilities."
+  },
+  {
+    "category": "General",
+    "question": "What makes Redwood different from other online learning platforms?",
+    "answer": "Our educational philosophy emphasizes understanding over memorization and practical experience over passive learning. Programs are designed around live instruction, hands-on experimentation, industry-aligned projects, and career preparation."
+  },
+  {
+    "category": "General",
+    "question": "Who can study at Redwood?",
+    "answer": "Our programs are designed for beginners, students, recent graduates, career switchers, working professionals, and experienced technical professionals looking to develop new skills. Entry requirements vary by program."
+  },
+  {
+    "category": "General",
+    "question": "Do I need previous technical experience?",
+    "answer": "Not for our beginner-friendly programs. Data Analytics & AI and Data Science & Artificial Intelligence are designed to introduce foundational concepts before progressing into more advanced topics.\n\nApplied AI Engineering is intended for learners with prior programming experience and basic software development knowledge."
+  },
+  {
+    "category": "General",
+    "question": "Can I study from anywhere in the world?",
+    "answer": "Redwood is designed around online learning. Participation depends on program availability, cohort schedules, technical requirements, and any applicable enrollment restrictions."
+  },
+  {
+    "category": "Learning",
+    "question": "What programs does Redwood offer?",
+    "answer": "Redwood's initial program portfolio includes:\n\n- Data Analytics & AI — 4 months\n- Data Science & Artificial Intelligence — 7–8 months\n- Applied AI Engineering — 6 months\n\nEach program follows a different professional pathway and has its own curriculum, projects, and learning objectives."
+  },
+  {
+    "category": "Learning",
+    "question": "Which program is right for me?",
+    "answer": "Data Analytics & AI is suitable for learners interested in business intelligence, data visualization, and analytical decision-making.\n\nData Science & Artificial Intelligence is suitable for learners interested in statistics, predictive modeling, machine learning, and deep learning.\n\nApplied AI Engineering is designed for technical professionals who want to build intelligent applications, LLM-powered systems, and AI agents.\n\nOur admissions team can help you explore the most appropriate pathway for your background and goals."
+  },
+  {
+    "category": "Learning",
+    "question": "Are the classes live or prerecorded?",
+    "answer": "Our learning model is designed around live instructor-led sessions, supported by practical exercises, learning materials, and session recordings where available.\n\nThe exact format and recording-access arrangements are specified in the individual program details."
+  },
+  {
+    "category": "Learning",
+    "question": "Will I receive one-on-one guidance?",
+    "answer": "Personalized guidance is part of Redwood's intended learning experience. Individual session frequency, instructor availability, and support arrangements depend on the selected program and enrollment terms."
+  },
+  {
+    "category": "Learning",
+    "question": "Can I study while working full-time?",
+    "answer": "Our programs are designed to accommodate learners with existing personal and professional commitments. However, students should be prepared to dedicate consistent time to live sessions, independent study, assignments, and projects.\n\nReview your cohort schedule before enrolling."
+  },
+  {
+    "category": "Learning",
+    "question": "How many hours should I dedicate each week?",
+    "answer": "Weekly learning requirements vary by program, curriculum stage, and individual experience.\n\nYour program advisor will explain the expected commitment and help you understand how the learning schedule fits your existing responsibilities."
+  },
+  {
+    "category": "Learning",
+    "question": "What happens if I miss a live class?",
+    "answer": "Supporting learning materials and recordings may be available according to your program's access policy.\n\nStudents can also seek guidance on missed concepts through the available instructor-support channels."
+  },
+  {
+    "category": "Learning",
+    "question": "Will I work on real-world projects?",
+    "answer": "Yes. Redwood's curricula are designed around industry-inspired challenges, practical assignments, and portfolio projects.\n\nDepending on your program, these may include business intelligence dashboards, predictive machine learning systems, document intelligence applications, AI agents, and other modern technology solutions.\n\nProjects use educational, public, licensed, or synthetic datasets where appropriate."
+  },
+  {
+    "category": "Learning",
+    "question": "Will I learn industry-standard tools?",
+    "answer": "Our proposed curricula incorporate relevant technologies such as Python, SQL, Excel, Power BI, GitHub, PyTorch, LangChain, LangGraph, Docker, and AWS.\n\nThe specific tools depend on your selected program."
+  },
+  {
+    "category": "Learning",
+    "question": "Will I receive a certificate?",
+    "answer": "Students who successfully meet the applicable program completion requirements will be eligible for a certificate of completion issued by The Redwood School.\n\nThe certificate recognizes completion of the program and is not an accredited university degree."
+  },
+  {
+    "category": "Learning",
+    "question": "Will I have access to the learning platform after graduation?",
+    "answer": "Access to recordings, learning materials, curriculum updates, and platform features after program completion depends on the access policy associated with your enrollment.\n\nThe applicable access period will be communicated before enrollment."
+  },
+  {
+    "category": "Career Support",
+    "question": "Does Redwood provide career support?",
+    "answer": "Our career-development model is designed to help learners prepare for professional opportunities through portfolio development, resume optimization, interview preparation, and job-search guidance.\n\nSpecific services and availability depend on the selected program."
+  },
+  {
+    "category": "Career Support",
+    "question": "Will you help me build a professional portfolio?",
+    "answer": "Portfolio development is an important part of Redwood's project-based learning approach.\n\nStudents are encouraged to create well-documented projects that demonstrate their technical understanding, problem-solving abilities, and practical capabilities."
+  },
+  {
+    "category": "Career Support",
+    "question": "Will you help optimize my GitHub and LinkedIn profiles?",
+    "answer": "Our intended professional-development services include guidance on organizing GitHub repositories, presenting technical projects, improving LinkedIn profiles, and communicating professional skills effectively."
+  },
+  {
+    "category": "Career Support",
+    "question": "Will I receive resume optimization assistance?",
+    "answer": "Career preparation may include structured resume guidance, project descriptions, professional positioning, and feedback tailored to relevant technology roles."
+  },
+  {
+    "category": "Career Support",
+    "question": "Do you provide mock interviews?",
+    "answer": "Interview preparation may include technical questions, practical challenges, behavioral interview practice, and structured feedback, depending on the selected program and career-support arrangements."
+  },
+  {
+    "category": "Career Support",
+    "question": "Will Redwood help me find job opportunities?",
+    "answer": "Our career-support approach is designed to help learners identify relevant opportunities, understand job requirements, improve their applications, and develop an effective job-search strategy."
+  },
+  {
+    "category": "Career Support",
+    "question": "Does Redwood guarantee a job?",
+    "answer": "No. Redwood does not guarantee employment, a particular salary, or placement at a specific company.\n\nEmployment outcomes depend on individual skills, qualifications, previous experience, market conditions, employer requirements, and application efforts."
+  },
+  {
+    "category": "Career Support",
+    "question": "What career opportunities can I pursue after completing a program?",
+    "answer": "Depending on your selected program, previous experience, and demonstrated abilities, potential career directions may include:\n\n- Data Analyst\n- Business Intelligence Analyst\n- Reporting Analyst\n- Data Scientist\n- Machine Learning Engineer\n- Applied AI Engineer\n- Generative AI Engineer\n- AI Solutions Engineer\n\nSome roles may require additional qualifications or professional experience beyond program completion."
+  },
+  {
+    "category": "Admissions",
+    "question": "How much do Redwood programs cost?",
+    "answer": "Our proposed full-program tuition is:\n\nData Analytics & AI: $5,950 USD\n\nData Science & Artificial Intelligence: $9,800 USD\n\nApplied AI Engineering: $12,600 USD\n\nFinal tuition, applicable taxes, promotional offers, and available payment arrangements will be confirmed during the admissions process."
+  },
+  {
+    "category": "Admissions",
+    "question": "Are payment plans available?",
+    "answer": "Available installment arrangements and payment options will be explained during your admissions consultation.\n\nAll payment terms, applicable fees, and eligibility requirements will be communicated before enrollment."
+  },
+  {
+    "category": "Admissions",
+    "question": "How do I enroll in a program?",
+    "answer": "Start by booking an introductory consultation with Redwood.\n\nDuring the consultation, we will discuss your goals, background, program suitability, schedule, tuition, and enrollment requirements.\n\nOnce you have selected the right program, you can complete the applicable enrollment and onboarding process."
+  },
+  {
+    "category": "Admissions",
+    "question": "When does the next cohort begin?",
+    "answer": "Cohort start dates depend on program availability and scheduling.\n\nContact our admissions team to explore upcoming enrollment opportunities."
+  },
+  {
+    "category": "Admissions",
+    "question": "Can I speak with someone before enrolling?",
+    "answer": "Absolutely. You can book an introductory consultation to discuss your questions, career goals, curriculum, and learning preferences before making a decision."
+  },
+  {
+    "category": "Admissions",
+    "question": "What is Redwood's refund policy?",
+    "answer": "Refund and cancellation arrangements are governed by the applicable enrollment agreement and published Refund Policy.\n\nReview these terms carefully before completing your enrollment."
+  },
+  {
+    "category": "Admissions",
+    "question": "Are there any additional costs?",
+    "answer": "Any required third-party software subscriptions, cloud usage charges, hardware requirements, or other additional expenses should be disclosed before enrollment.\n\nContact admissions for the complete cost breakdown associated with your program."
+  },
+  {
+    "category": "Technical",
+    "question": "What equipment do I need?",
+    "answer": "You will generally need:\n\n- A laptop or desktop computer.\n- A reliable internet connection.\n- A microphone and webcam for interactive sessions.\n- Access to the software required by your selected program.\n\nSpecific hardware and software recommendations will be provided before enrollment."
+  },
+  {
+    "category": "Technical",
+    "question": "Do I need to install software before the program begins?",
+    "answer": "Some programs require technical environments such as Python, Jupyter Notebook, VS Code, databases, or other development tools.\n\nSetup instructions and applicable onboarding guidance will be provided to help you prepare."
+  },
+  {
+    "category": "Technical",
+    "question": "Do I need an expensive computer for AI and machine learning?",
+    "answer": "Hardware requirements depend on the program and projects.\n\nMany introductory and intermediate exercises can be completed on a standard computer. More computationally intensive projects may require cloud-based environments or additional resources."
+  },
+  {
+    "category": "Technical",
+    "question": "Will I receive access to cloud platforms and AI tools?",
+    "answer": "Cloud environments and AI tools may form part of selected program activities.\n\nAccess arrangements, usage limits, account requirements, and potential costs will be communicated in the relevant program details."
+  }
+]

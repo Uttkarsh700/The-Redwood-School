@@ -2,21 +2,22 @@
   position:relative;
   --card-width:min(72vw,790px);
   --inset:max(4%,calc((100% - 1280px)/2));
+  --end-inset:clamp(12px,1.7vw,28px);
   color:#171817;
   background:#fafaf8;
   border-image:linear-gradient(#fafaf8,#fafaf8) fill 0 // 0 100vw;
 }
 .section[data-pinned=true] { height:calc(100svh + var(--scroll-distance)); }
-.stage { position:relative; display:grid; align-content:center; gap:clamp(20px,3.5vh,40px); padding:clamp(32px,5vh,72px) 0; }
+.stage { position:relative; display:grid; align-content:center; gap:clamp(20px,3.5vh,40px); padding:clamp(32px,5vh,72px) 0; margin-inline:calc(0px - var(--rail-bleed,0px)); }
 .section[data-pinned=true] .stage { position:sticky; top:0; height:100svh; }
 .stage h2 { margin:0 auto; padding:0 15px; font-size:clamp(32px,3.6vw,61px); line-height:.99; font-weight:620; letter-spacing:-.06em; }
 .rail {
   position:relative; display:flex; align-items:stretch; gap:12px; min-width:0;
-  padding:5px var(--inset) 9px; scroll-padding-inline:var(--inset);
+  padding:5px var(--end-inset) 9px var(--inset); scroll-padding-inline:var(--inset) var(--end-inset);
   overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory;
 }
 .rail::-webkit-scrollbar { display:none; }
-.rail::after { content:""; flex:none; width:max(0px,calc(100% - var(--card-width) - 12px)); }
+.card:last-child { scroll-snap-align:end; }
 .section[data-pinned=true] .rail { overflow-x:hidden; scroll-snap-type:none; touch-action:pan-y pinch-zoom; }
 .card { display:grid; grid-template-columns:37% minmax(0,1fr); flex:0 0 var(--card-width);
   scroll-snap-align:start; background:#1a1b1a; color:#f6f6f2; border-radius:10px; overflow:hidden; }
@@ -67,7 +68,7 @@
 @keyframes segment { to { stroke-dasharray:83 183; } }
 @media (max-width:900px) { .section { --card-width:85vw; } }
 @media (max-width:650px) {
-  .section { --card-width:90vw; --inset:5vw; }
+  .section { --card-width:90vw; --inset:5vw; --end-inset:var(--inset); }
   .stage { gap:20px; }
   .stage h2 { font-size:clamp(26px,6.6vw,40px); }
   .card { grid-template-columns:1fr; grid-template-rows:clamp(140px,38vw,198px) 1fr; }

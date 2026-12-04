@@ -1,4 +1,6 @@
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
+import { GlobalFooter } from "@/components/ui/global-footer";
 
 export const metadata = {
   title: "The Redwood School",
@@ -12,12 +14,9 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <div className="page">
-          <header className="site-header">
-            <div className="brand">
-              <img src="/assets/redwood.svg" alt="The Redwood School" width="340" height="75" />
-            </div>
-          </header>
+          <SiteHeader />
           {children}
+          <GlobalFooter />
         </div>
       </body>
     </html>
