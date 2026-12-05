@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AdmissionsForm } from "@/components/ui/admissions-form";
-import { countries } from "@/lib/data/admissions";
+import { AdmissionsPanel } from "@/components/ui/admissions-cta";
 import { RelatedPrograms } from "../related-programs";
 import { articles } from "@/lib/data/blog";
 import { scienceProgram as program } from "@/lib/data/science-program";
@@ -133,7 +132,7 @@ export default function DataScienceProgram() {
           <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize your notebooks and experiments into a readable GitHub portfolio.</li><li>Connect resume and LinkedIn entries to specific technical decisions.</li><li>Rehearse project walkthroughs and technical interview questions.</li><li>Discuss suitable roles and build a job-search plan with your advisor.</li></ul></details><img src="/assets/programs/doodle-strolling.webp" className={s.drawing} alt="" /></article>
       </section>
 
-      <section id="certificate" className={s.certificate}><header className={s.center}><h2>A Redwood certificate that accompanies your work.</h2><p>Complete the required learning activities and project assessments, then share your certificate alongside your technical portfolio.</p></header>
+      <section id="certificate" className={s.certificate}><header className={s.center}><h2>Your certificate of completion.</h2><p>Complete the required learning activities and project assessments, then share your certificate alongside your technical portfolio.</p></header>
         <figure><a href={certificate}><Image src={certificate} alt="Sample Redwood Certificate of Completion for Data Science & Artificial Intelligence" width={1448} height={1086} unoptimized /></a>
           <figcaption><a className={s.outline} href={certificate}>View sample certificate ↗</a><p>A school-issued credential recognizing successful completion of this program.</p></figcaption></figure>
       </section>
@@ -143,7 +142,7 @@ export default function DataScienceProgram() {
         <aside className={s.interview}><p>Think like a data scientist</p><h3>“Your model achieves 98% accuracy. Would you trust it?”</h3><p>Before you answer, find out how often the outcome occurs.</p>
           <details className={s.inlineDetails}><summary>Work through the answer</summary><p>Suppose two out of every hundred transactions are fraudulent. A model that clears every transaction gets 98 right and misses both cases that matter. Inspect recall, false alarms, and the cost of each mistake on unseen transactions.</p></details></aside>
       </section>
-      <section className={s.reading}><div className={s.sectionTitle}><div><h2>From the Redwood Blog</h2><p>Field notes on testing a model, sharing an experiment, and checking an AI answer.</p></div><Link className={s.outline} href="/blog">Explore all articles ↗</Link></div>
+      <section className={s.reading}><div className={s.sectionTitle}><div><h2>Related articles</h2><p>Field notes on testing a model, sharing an experiment, and checking an AI answer.</p></div><Link className={s.outline} href="/blog">Explore all articles ↗</Link></div>
         <div>{reading.map(article => <Link key={article.slug} href={"/blog/" + article.slug}><figure><Photo src={article.cover} alt={article.alt} sizes="(max-width: 670px) 32vw, 31vw" /></figure><small>{article.category}</small><h3>{article.title}</h3><p>{article.description}</p></Link>)}</div></section>
 
       <section id="tuition" className={s.tuition}><header className={s.center}><h2>Plan for the full cost of your program.</h2><p>Review tuition, timing, and what your enrollment covers before you commit.</p></header>
@@ -156,8 +155,10 @@ export default function DataScienceProgram() {
       </section>
       <aside className={s.enrollment} id="enrollment"><div><h3>Before you enroll.</h3><p>Ask admissions to walk you through the agreement and answer questions about your cohort.</p><Link href="/policies/terms">View enrollment terms ↗</Link></div>
         <ol><li>Confirm the live schedule, time zone, and independent study commitment.</li><li>Review laptop requirements, cloud notebooks, subscriptions, and any charges.</li><li>Check the payment schedule, deferral options, and <Link href="/policies/refunds">refund policy</Link>.</li><li>Confirm capstone assessment, certificate requirements, and available career services.</li></ol></aside>
-      <section id="admissions" className={s.consult}><div><h2>Considering a career in data science?</h2><p>Talk through the mathematics, see what the projects involve, and find out how the schedule fits your working week.</p><ul><li>Discuss your starting point and career interests</li><li>Request the program guide</li><li>Review tuition and cohort availability</li></ul><img src="/assets/programs/doodle-reading-side.webp" alt="" /></div>
-        <AdmissionsForm countries={countries} initialProgram={program.name} offerGuide /></section>
+      <AdmissionsPanel className={s.consult} initialProgram={program.name} offerGuide
+        title="Considering a career in data science?"
+        lead="Talk through the mathematics, see what the projects involve, and find out how the schedule fits your working week."
+        topics={["Your starting point and career interests", "The data science program guide", "Tuition and cohort availability"]} />
       <section id="program-faq" className={s.faq}><div className={s.sectionTitle}><h2>Program FAQ</h2><Link className={s.outline} href="/resources/faq">All FAQs ↗</Link></div>
         {faqs.map(item => <details key={item.question}><summary>{item.question}<i aria-hidden="true" /></summary><p>{item.answer}</p></details>)}<p className={s.faqEnd}>Still have questions? <a href="#admissions">Speak with admissions →</a></p></section>
       <RelatedPrograms currentId={program.id} />

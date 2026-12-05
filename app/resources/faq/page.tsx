@@ -5,11 +5,11 @@ import s from "./page.module.css";
 
 export const metadata = {
   title: "Frequently Asked Questions | The Redwood School",
-  description: "Find answers about Redwood programs, live classes, career support, tuition, admissions, and technical requirements.",
+  description: "Find answers about programs, live classes, career support, tuition, admissions, and technical requirements.",
 };
 
 const topics = [
-  ["General", "About Redwood"],
+  ["General", "About the school"],
   ["Learning", "Programs and learning"],
   ["Career Support", "Career support"],
   ["Admissions", "Tuition and admissions"],

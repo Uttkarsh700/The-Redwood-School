@@ -2,16 +2,31 @@ import { AdmissionsForm } from "./admissions-form";
 import { countries } from "@/lib/data/admissions";
 import s from "./closing.module.css";
 
-export function AdmissionsCTA() {
-  return <section id="admissions" className={s.wash} aria-labelledby="admissions-title">
-    <div className={s.plate}>
+type PanelProps = {
+  title?: string;
+  lead?: string;
+  topics?: string[];
+  initialProgram?: string;
+  offerGuide?: boolean;
+  className?: string;
+};
+
+export function AdmissionsPanel({
+  title = "Your future is worth a conversation.",
+  lead = "Tell us what you’d like to do next. An admissions advisor can help you choose a program and plan how to fit it into your week.",
+  topics = ["Choosing a program", "Projects and live classes", "Tuition and payment options", "Career support"],
+  initialProgram, offerGuide, className = "",
+}: PanelProps) {
+  return <section id="admissions" className={`${s.plate} ${className}`} aria-labelledby="admissions-title">
       <div className={s.pitch}>
-        <p className={s.label}><i aria-hidden="true" />Your next chapter</p>
-        <h2 id="admissions-title">Your future is worth a conversation.</h2>
-        <p className={s.pitchLead}>Whether you’re starting from scratch or ready to take your technical skills further, we’ll help you explore the right learning path for your ambitions.</p>
-        <ul><li>The right program for your goals</li><li>Curriculum and learning experience</li><li>Tuition and payment options</li><li>Your next career move</li></ul>
-        <p className={s.assurance}>No pressure. No commitment. Just a conversation about your future.</p>
-      </div><AdmissionsForm countries={countries} />
-    </div>
+        <h2 id="admissions-title">{title}</h2>
+        <p className={s.pitchLead}>{lead}</p>
+        <ul>{topics.map(topic => <li key={topic}>{topic}</li>)}</ul>
+      </div>
+      <AdmissionsForm countries={countries} initialProgram={initialProgram} offerGuide={offerGuide} />
   </section>;
+}
+
+export function AdmissionsCTA() {
+  return <div className={s.wash}><AdmissionsPanel /></div>;
 }

@@ -11,7 +11,6 @@ export function ProjectCarousel({count, children}: {count:number; children:React
   useEffect(() => {
     const root = section.current!, track = rail.current!;
     const stage = track.parentElement!;
-    root.style.setProperty("--scroll-distance", (count - 1) * 450 + "px");
     const first = track.children[0] as HTMLElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let travel = 0, pin = false, frame = 0;
@@ -26,13 +25,16 @@ export function ProjectCarousel({count, children}: {count:number; children:React
     };
     const onPageScroll = () => { if (!frame && pin) frame = requestAnimationFrame(update); };
     const measure = () => {
-      root.style.setProperty("--rail-bleed", Math.max(0, root.getBoundingClientRect().left) + "px");
       travel = track.scrollWidth - track.clientWidth;
+      root.style.setProperty("--scroll-distance", travel + "px");
       const firstLeft = first.offsetLeft;
       stops = Array.from(track.children, card => (card as HTMLElement).offsetLeft - firstLeft)
         .filter(offset => offset < travel);
       stops.push(travel);
-      pin = travel > 0 && !reduced.matches && stage.scrollHeight <= window.innerHeight + 1 && window.innerWidth >= 700;
+      const style = getComputedStyle(stage);
+      const contentHeight = stage.querySelector("h2")!.offsetHeight + track.offsetHeight + parseFloat(style.rowGap)
+        + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      pin = travel > 0 && !reduced.matches && contentHeight <= window.innerHeight && window.innerWidth >= 700;
       root.dataset.pinned = String(pin);
       setPinned(pin);
       if (pin) update();
@@ -55,10 +57,18 @@ export function ProjectCarousel({count, children}: {count:number; children:React
       if (navigate(e.key)) e.preventDefault();
     };
     const horizontalWheel = (e:WheelEvent) => {
-      if (!pin || Math.abs(e.deltaX) <= Math.abs(e.deltaY) || e.ctrlKey) return;
-      e.preventDefault();
+      if (e.ctrlKey || !travel) return;
       const scale = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? track.clientWidth : 1;
-      window.scrollBy({top:e.deltaX * scale * pinnedRange() / travel, behavior:"instant"});
+      if (pin) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        window.scrollBy({top:e.deltaX * scale * pinnedRange() / travel, behavior:"instant"});
+      } else if (!reduced.matches && window.innerWidth >= 700 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const next = Math.max(0, Math.min(travel, track.scrollLeft + e.deltaY * scale));
+        if (Math.abs(next - track.scrollLeft) < 1) return;
+        e.preventDefault();
+        track.scrollLeft = next;
+      }
     };
     // Horizontal touch gestures on a pinned tablet advance the page to the same chapter.
     let touchX = 0, touchY = 0;

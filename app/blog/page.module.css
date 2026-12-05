@@ -1,5 +1,5 @@
 .page { max-width:790px; margin:0 auto; padding:clamp(40px,6vw,90px) 6% 80px; box-sizing:content-box; }
-.label { font:550 12px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.12em; color:#595a56; }
+.label { font:550 12px/1.4 var(--font-geist-mono); text-transform:uppercase; letter-spacing:.12em; color:#595a56; }
 .page h1 { font-size:clamp(38px,4.4vw,66px); letter-spacing:-.06em; line-height:1.03; margin:14px 0 20px; }
 .page p:not(.label) { font-size:17px; line-height:1.65; color:#424440; }
 .page .intro { max-width:60ch; }

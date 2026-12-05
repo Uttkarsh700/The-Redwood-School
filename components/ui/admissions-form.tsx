@@ -52,13 +52,15 @@ export function AdmissionsForm({ countries, initialProgram = "", offerGuide = fa
   }
   if (status === "received") return <div className={s.confirmation}>
     <span className={s.checkmark} aria-hidden="true">✓</span>
-    <h3 ref={confirmation} tabIndex={-1}>Thank you for your interest in Redwood.</h3>
+    <h3 ref={confirmation} tabIndex={-1}>Thank you for getting in touch.</h3>
     <p>We’ve received your details. Our admissions team will contact you to discuss your goals and the program.</p>
     {booking && <a className={s.primary} href={booking}>Choose an appointment ↗</a>}
   </div>;
   return <form className={s.form} onSubmit={submit} aria-labelledby="admissions-form-title" aria-busy={status === "sending"}>
-    <h3 id="admissions-form-title">Let’s get to know you.</h3>
-    <p>Share a few details and speak with our admissions team about your learning goals.</p>
+    <header className={s.formHead}>
+      <h3 id="admissions-form-title">Let’s get to know you.</h3>
+      <p>Leave your details so an advisor can follow up.</p>
+    </header>
     <div className={s.nameRow}>
       <label>First name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label>
       <label>Last name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label>
@@ -77,7 +79,7 @@ export function AdmissionsForm({ countries, initialProgram = "", offerGuide = fa
     {offerGuide && <label className={s.consent}><input id="request-program-guide" type="checkbox" name="requestGuide" /><span>I’d like a program guide for my selected program.</span></label>}
     <label className={s.consent}><input type="checkbox" name="consent" required /><span>{consentText}</span></label>
     {error && <p role="alert" className={s.error}>{error}</p>}
-    <button type="submit" className={s.primary} disabled={status === "sending"}>{status === "sending" ? "Sending inquiry…" : "Request a call ↗"}</button>
-    <p className={s.privacy}>Your information will be handled in accordance with our <Link href="/policies/privacy">Privacy Policy</Link>.</p>
+    <button type="submit" className={s.primary} disabled={status === "sending"}>{status === "sending" ? "Sending inquiry…" : <>Request a call <span aria-hidden="true">↗</span></>}</button>
+    <p className={s.privacy}>Learn how we use your details in our <Link href="/policies/privacy">Privacy Policy</Link>.</p>
   </form>;
 }

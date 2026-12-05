@@ -51,9 +51,19 @@ export function LivePay({ market, currency, changeCurrency }: { market: Market; 
   </div>;
 }
 
+function EmployerLogo({ employer }: { employer: string }) {
+  const [failed, setFailed] = useState(false);
+  return <span className={css.employerLogo} aria-hidden="true">
+    {failed ? employer.slice(0, 2).toUpperCase() : <img
+      src={`/assets/companies/${encodeURIComponent(employer.toLowerCase())}.svg`}
+      width="24" height="24" alt="" onError={() => setFailed(true)} />}
+  </span>;
+}
+
 function JobRow({ job }: { job: Listing }) {
-  return <li><a href={job.url} target="_blank" rel="noreferrer">{job.title}
-    <span>{job.employer} · {job.location}</span></a>
+  return <li><a href={job.url} target="_blank" rel="noreferrer">
+    <EmployerLogo key={job.employer} employer={job.employer} />
+    <span className={css.jobCopy}>{job.title}<small>{job.employer} · {job.location}</small></span></a>
     <time dateTime={job.date}>{job.event} {new Date(job.date).toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric"})}</time>
   </li>;
 }

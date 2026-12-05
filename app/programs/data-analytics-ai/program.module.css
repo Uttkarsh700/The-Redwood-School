@@ -46,7 +46,7 @@
 .metrics dt,.triad li { font-size: clamp(14px, 1.25vw, 18px); line-height: 1.35; }
 .triad { list-style: none; margin-top: 22px; }
 .triad li { display: grid; justify-items: center; gap: 9px; text-wrap: balance; }
-.triad i { font: 600 23px/1.2 Georgia, serif; }
+.triad i { font: 600 23px/1.2 var(--font-geist-sans); }
 .feature,.profile,.timeline,.supportCard,.syllabus,.units details,.pathGrid article,.priceGrid article,.enrollment { background: white; border-radius: 8px; }
 .feature { margin-top: clamp(35px, 4vw, 60px); border-top-right-radius: clamp(46px, 7vw, 108px); padding: clamp(28px, 4.1vw, 64px) var(--side) var(--side); }
 .feature > h2 { max-width: 20ch; }
@@ -135,8 +135,8 @@
 .reviewVisual > div { display: grid; gap: 6px; max-width: 230px; text-align: left; background: #f4e2dc; padding: 15px; border-radius: 6px; transform: rotate(2deg); }
 .reviewVisual span,.reviewVisual small { font-size: 12px; }
 .pipeline { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 32px auto 0; padding: 22px 10px 30px; background: #f4f5ef; border-radius: 15px 15px 0 0; max-width: 540px; }
-.pipeline span { background: #fff; border: 1px solid #c9cdc1; border-bottom: 3px solid #9eae98; border-radius: 5px; padding: 12px; text-align: left; font: 550 13px/1.3 ui-monospace, monospace; }
-.pipeline small { display: block; margin-bottom: 6px; color: #62695c; font-family: Arial,sans-serif; font-size: 11px; }
+.pipeline span { background: #fff; border: 1px solid #c9cdc1; border-bottom: 3px solid #9eae98; border-radius: 5px; padding: 12px; text-align: left; font: 550 13px/1.3 var(--font-geist-mono); }
+.pipeline small { display: block; margin-bottom: 6px; color: #62695c; font-family: var(--font-geist-sans); font-size: 11px; }
 .drawing { display: block; height: 170px; max-width: 90%; object-fit: contain; margin: 22px auto 0; }
 .certificate { text-align: center; }
 .certificate h2 { max-width: 20ch; }
@@ -173,13 +173,13 @@
 .enrollment h3 { max-width: 15ch; }
 .enrollment ol { padding-left: 23px; display: grid; gap: 10px; align-content: center; }
 .enrollment li::marker { color: #8c4a32; font-weight: 600; }
-.consult { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 58px); background: #ffd1be; padding: clamp(19px, 3.4vw, 49px); border-radius: 8px; }
-.consult > div:first-child { display: flex; align-items: flex-start; flex-direction: column; justify-content: center; }
-.consult h2 { max-width: 13ch; }
-.consult > div:first-child p { max-width: 36ch; margin: 17px 0; }
-.consult > div:first-child img { width: 55%; max-height: 190px; object-fit: contain; margin-top: 15px; }
-.consult form { background: #fff; }
-.consult form :where(h3,p) { margin: 0; }
+.consult { margin-top: 18px; }
+
+
+
+
+
+
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-of-type { border-top: 1px solid var(--line); }
 .faq summary { padding: 18px 0; line-height: 1.35; font-weight: 540; font-size: clamp(16px, 1.4vw, 21px); }
@@ -213,8 +213,8 @@
 .priceGrid .outline { margin-top: 17px; }
 .enrollment p { margin: 12px 0; }
 .enrollment li a { display: inline; margin: 0; font-size: inherit; }
-.consult > div:first-child ul { padding-left: 18px; line-height: 1.55; }
-.consult li + li { margin-top: 4px; }
+
+
 .certificate figcaption p { margin: 10px auto; max-width: 50ch; }
 .sectionTitle p,.reading > div:last-child a > p { color: #55574f; margin-top: 8px; font-size: 15px; }
 .faqEnd { padding-top: 19px; }
@@ -245,7 +245,7 @@
   .metrics dt,.triad li { font-size: 13px; }
   .scenario { max-width: 100%; }
   .scenario figcaption { position: relative; left: auto; bottom: auto; width: 85%; margin: -17px 0 0 10px; }
-  .profileGrid,.syllabus,.priceGrid,.enrollment,.consult,.other { grid-template-columns: 1fr; }
+  .profileGrid,.syllabus,.priceGrid,.enrollment,.other { grid-template-columns: 1fr; }
   .profileGrid > div + div { grid-column: auto; border-left: 0; border-top: 1px solid var(--line); padding: 15px 0 0; }
   .widePhoto { aspect-ratio: 1.9; }
   .timeline ol { grid-template-columns: 1fr; gap: 24px; }
@@ -261,7 +261,7 @@
   .reading > div:last-child a > p { grid-column: 2; }
   .inclusions ul { grid-template-columns: 1fr; }
   .priceGrid article { padding: 23px; }
-  .consult > div:first-child img { width: 105px; margin: 0; }
+
   .supportCard { padding-inline: 16px; }
   .pipeline span { font-size: 11px; padding: 9px 6px; }
   .pipeline { gap: 3px; }

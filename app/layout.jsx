@@ -1,4 +1,6 @@
 import "./globals.css";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { SiteHeader } from "@/components/site-header";
 import { GlobalFooter } from "@/components/ui/global-footer";
 
@@ -13,7 +15,7 @@ export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <div className="page">
           <SiteHeader />

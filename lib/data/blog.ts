@@ -4,7 +4,7 @@ export const topics = [
   { id: "ai-engineering", label: "AI engineering" },
   { id: "data-and-ml", label: "Data & machine learning" },
   { id: "careers", label: "Career development" },
-  { id: "inside-redwood", label: "Inside Redwood" },
+  { id: "inside-redwood", label: "Learning and projects" },
 ] as const;
 
 type Topic = typeof topics[number]["id"];

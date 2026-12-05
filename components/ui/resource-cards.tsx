@@ -6,7 +6,7 @@ import s from "./closing.module.css";
 export function ResourceCards() {
   return <section id="resources" className={s.resources} aria-labelledby="resources-title">
     <div className={s.sectionHead}>
-      <div><p className={s.label}>The Redwood Perspective</p><h2 id="resources-title">Stay curious. Stay ahead.</h2></div>
+      <div><h2 id="resources-title">Stay curious. Stay ahead.</h2></div>
       <Link className={s.textLink} href="/blog#guides">Explore resources <span aria-hidden="true">↗</span></Link>
     </div>
     <p className={s.lead}>Explore ideas, practical guides, and perspectives on technology, artificial intelligence, and the future of work.</p>

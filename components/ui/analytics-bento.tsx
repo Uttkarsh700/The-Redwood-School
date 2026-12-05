@@ -133,7 +133,7 @@ const TileIcon = () => (
 );
 
 
-const mono = '"Geist Mono", ui-monospace, Consolas, monospace';
+const mono = "var(--font-geist-mono)";
 const money = (value: number) => "$" + fmt(value);
 const percent = (value: number) => value.toFixed(1) + "%";
 
@@ -318,7 +318,7 @@ export function AnalyticsBento() {
   const last=wages[wages.length-1], prior=wages[wages.length-2], data=occupations[0];
   return <section className={css.section} aria-labelledby="market-heading">
     <div className={css.inner}>
-      <header className={css.intro}><div>REDWOOD MARKET INTELLIGENCE</div><h2 id="market-heading">The future belongs to those who build it.</h2>
+      <header className={css.intro}><h2 id="market-heading">The future belongs to those who build it.</h2>
         <p>Explore evolving market demand, discover high-growth careers, and understand the earning potential of the skills shaping tomorrow's workforce.</p></header>
       <div className={css.grid}>
         <article className={css.salary}><div><h3>Data Scientist Median Salary</h3><strong className={css.number}><CountUp prefix="$" value={last.value}/></strong>

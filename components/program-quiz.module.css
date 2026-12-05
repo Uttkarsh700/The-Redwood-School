@@ -1,0 +1,17 @@
+.dialog {
+  width: min(460px,calc(100% - 28px)); max-height: 88dvh;
+  padding: clamp(22px,4vw,36px); border: 0; border-radius: 14px;
+  background: #faf9f6; color: #21231f; box-shadow: 0 18px 70px #171b162e;
+}
+.dialog::backdrop { background: #1d211d68; }
+.dialog h2 { margin: 0 25px 20px 0; font-size: clamp(28px,3vw,37px); line-height: 1.05; letter-spacing: -.05em; }
+.dialog h2:focus { outline: none; }
+.close,.edit { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.close { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; font-size: 24px; }
+.dialog fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 18px; }
+.dialog legend { margin-bottom: 6px; padding: 0; font-size: 16px; font-weight: 600; }
+.dialog label { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; cursor: pointer; font-size: 15px; }
+.dialog input { margin: 0; accent-color: #253f2a; }
+.action { composes: primary from "./ui/action.module.css"; }
+.edit { padding: 12px; font-size: 14px; text-decoration: underline; }
+.result p { line-height: 1.5; margin: 12px 0 20px; }

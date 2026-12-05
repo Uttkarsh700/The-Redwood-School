@@ -26,7 +26,7 @@ export function DynamicFrameLayout({ scene, running }: { scene: number; running:
       ? <video key={item.video} className={s.shot} data-scene={index} data-active={index === active}
           src={base + item.video} poster={base + item.poster} preload="none" muted loop playsInline aria-hidden="true" />
       : <img key={item.image} className={s.shot} data-active={index === active} src={base + item.image} loading="lazy" alt="" />)}
-    <figcaption><small>Redwood studio</small><strong>{scenes[active].caption}</strong>
+    <figcaption><strong>{scenes[active].caption}</strong>
       <span className={s.reel} aria-hidden="true">{scenes.map((item,i) => <i key={item.caption} data-active={i === active} />)}</span>
     </figcaption>
   </figure>;

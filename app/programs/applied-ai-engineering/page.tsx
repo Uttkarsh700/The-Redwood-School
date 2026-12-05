@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AdmissionsForm } from "@/components/ui/admissions-form";
-import { countries } from "@/lib/data/admissions";
+import { AdmissionsPanel } from "@/components/ui/admissions-cta";
 import { articles } from "@/lib/data/blog";
 import { engineeringProgram as program } from "@/lib/data/programs";
 import { RelatedPrograms } from "../related-programs";
@@ -103,7 +102,7 @@ export default function AppliedEngineeringPage() {
         <li><i aria-hidden="true">⑂</i><b>Design agent workflows</b>Define which tools an agent can call, when it stops, and who approves an action.</li>
         <li><i aria-hidden="true">✓</i><b>Engineer for reliability</b>Test outputs, trace failures, and measure the cost of each request.</li>
       </ul>
-      <details className={v.prerequisites}><summary>Is this program right for my background?</summary><p>It’s designed for developers, engineers, data practitioners, and technical product professionals. You should be comfortable writing and debugging Python, using Git, and reading basic REST API and database code. Prior AI application experience is optional.</p><Link href="/#programs">Compare Redwood programs →</Link></details>
+      <details className={v.prerequisites}><summary>Is this program right for my background?</summary><p>It’s designed for developers, engineers, data practitioners, and technical product professionals. You should be comfortable writing and debugging Python, using Git, and reading basic REST API and database code. Prior AI application experience is optional.</p><Link href="/#programs">Compare programs →</Link></details>
     </section>
     <EngineeringCase />
     <Portfolio />
@@ -119,7 +118,7 @@ export default function AppliedEngineeringPage() {
         <div className={s.pipeline}><span><small>Build</small>Baseline</span><b aria-hidden="true">→</b><span><small>Evaluate</small>Test cases</span><b aria-hidden="true">→</b><span><small>Refine</small>Compare</span></div></article>
       <article id="career-support" className={s.supportCard}><h3>Explain the systems you’ve built.</h3><p>Use your repository, architecture diagram, and evaluation results to walk an interviewer through a technical decision you made.</p><details className={s.inlineDetails}><summary>Explore engineering career support</summary><ul><li>Shape an engineering portfolio and document the GitHub handoff.</li><li>Connect resume and LinkedIn entries to work you can demonstrate.</li><li>Practice technical interviews and AI system design discussions.</li><li>Plan applications around your experience and the requirements of each role.</li></ul></details><img className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
     </section>
-    <section className={s.certificate} id="certificate"><header className={s.center}><h2>A Redwood certificate to accompany your engineering portfolio.</h2><p>Earn your Certificate of Completion by meeting the program’s learning and project-assessment requirements.</p></header><figure>
+    <section className={s.certificate} id="certificate"><header className={s.center}><h2>Your certificate of completion.</h2><p>Earn your Certificate of Completion by meeting the program’s learning and project-assessment requirements.</p></header><figure>
       <a href={certificate}><Image src={certificate} alt="Sample Redwood Certificate of Completion for Applied AI Engineering" width={1448} height={1086} unoptimized /></a>
       <figcaption><a className={s.outline} href={certificate}>View sample certificate ↗</a><p>Share the school-issued credential with the repository and system demonstration behind it.</p></figcaption></figure></section>
     <section className={s.paths}><header className={s.center}><h2>Where would you use this architecture?</h2><p>The requirements change from one team to another. The reasoning carries across.</p></header>
@@ -127,7 +126,7 @@ export default function AppliedEngineeringPage() {
       <aside className={s.interview}><p>Think like an AI engineer</p><h3>“Your assistant gives the wrong answer. Where would you start debugging?”</h3><p>Follow one failed request from its source material to the response.</p><details className={s.inlineDetails}><summary>Work through the answer</summary><p>Check the indexed document and the retrieved passage first. Inspect what reached the model, what its tools returned, and which validation step accepted the answer. Save the example as a regression test and rerun it after the fix.</p></details></aside>
       <details className={v.prerequisites}><summary>Four principles to use in a design review</summary><ul><li>Ground the answer in a source the user can inspect.</li><li>Limit each tool to the work it needs to do.</li><li>Evaluate changes against repeatable cases.</li><li>Leave clear tests, traces, and handoff notes for the next engineer.</li></ul></details>
     </section>
-    <section className={s.reading}><div className={s.sectionTitle}><div><h2>From the Redwood Blog</h2><p>Read about retrieval, human review, and the path a request takes through an AI application.</p></div><Link href="/blog" className={s.outline}>Explore all articles ↗</Link></div>
+    <section className={s.reading}><div className={s.sectionTitle}><div><h2>Related articles</h2><p>Read about retrieval, human review, and the path a request takes through an AI application.</p></div><Link href="/blog" className={s.outline}>Explore all articles ↗</Link></div>
       <div>{reading.map(article => <Link key={article.slug} href={"/blog/" + article.slug}><figure><Image src={article.cover} alt={article.alt} fill sizes="(max-width:670px) 32vw,31vw" /></figure><small>{article.category}</small><h3>{article.title}</h3><p>{article.description}</p></Link>)}</div></section>
     <section id="tuition" className={s.tuition}><header className={s.center}><h2>Plan your engineering program tuition.</h2><p>Review the complete cost, timing, and learning commitments with admissions.</p></header>
       <div className={s.priceGrid}>
@@ -140,8 +139,10 @@ export default function AppliedEngineeringPage() {
     <aside className={s.enrollment} id="enrollment"><div><h3>Before you enroll.</h3><p>Discuss your technical readiness, cohort schedule, and the terms that apply to you.</p><Link href="/policies/terms">Read the enrollment terms ↗</Link>
       <details className={s.inlineDetails}><summary>What you’ll need to get started</summary><p>Bring a development computer, reliable internet, and familiarity with Python and Git. Ask admissions about Docker support, local tools, model API access, cloud alternatives, and paid usage.</p></details></div>
       <ol><li>Confirm class times, independent work, and access to learning resources.</li><li>Review payment dates, external services, taxes, and applicable charges.</li><li>Ask about deferrals, cohort transfers, and the <Link href="/policies/refunds">refund policy</Link>.</li><li>Discuss project ownership, what work you may publish, assessment requirements, and career support.</li></ol></aside>
-    <section id="admissions" className={s.consult}><div><h2>What would you like to build with AI?</h2><p>Tell admissions about your engineering background. Discuss whether the program fits the systems you want to build and the time you can commit.</p><ul><li>Technical prerequisites and live classes</li><li>Engineering projects and capstone expectations</li><li>Tuition, tools, and cohort availability</li></ul><img src="/assets/programs/doodle-reading-side.webp" alt="" /></div>
-      <AdmissionsForm countries={countries} initialProgram={program.name} offerGuide /></section>
+    <AdmissionsPanel className={s.consult} initialProgram={program.name} offerGuide
+        title="What would you like to build with AI?"
+        lead="Tell us about your engineering background and the systems you want to build. An advisor can help you work out where this program fits."
+        topics={["Technical prerequisites and live classes", "Engineering projects and capstone", "Tuition, tools, and cohort availability"]} />
     <section id="program-faq" className={s.faq}><div className={s.sectionTitle}><h2>Program FAQ</h2><Link className={s.outline} href="/resources/faq">All FAQs ↗</Link></div>{faqs.map(item => <details key={item.question}><summary>{item.question}<i aria-hidden="true" /></summary><p>{item.answer}</p></details>)}<p className={s.faqEnd}>Still have a technical or enrollment question? <a href="#admissions">Speak with admissions →</a></p></section>
     <RelatedPrograms currentId={program.id} />
   </div><AdmissionsStrip name={program.name} duration={program.duration} /></main>;

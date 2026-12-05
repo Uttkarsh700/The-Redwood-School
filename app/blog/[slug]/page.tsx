@@ -18,7 +18,7 @@ export async function generateMetadata(props: Props) {
 export default async function GuidePage(props: Props) {
   const guide = await getGuide(props);
   return <main className={s.page}><article>
-    <p className={s.label}><Link href="/blog">The Redwood Blog</Link> / {guide.category}</p>
+    <p className={s.label}><Link href="/blog">Blog</Link> / {guide.category}</p>
     <h1>{guide.title}</h1><p className={s.intro}>{guide.introduction}</p>
     <Image src={guide.cover} alt={guide.alt} width={900} height={400} sizes="(max-width: 900px) 88vw, 790px" className={s.cover} />
     {guide.sections.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}

@@ -20,7 +20,7 @@
   border-bottom: 1px solid #e8e8e7;
 }
 .header h2, .periods button {
-  font: 500 clamp(9px, 2.4cqw, 11px)/1.2 Arial, sans-serif;
+  font: 500 clamp(9px, 2.4cqw, 11px)/1.2 var(--font-geist-sans);
   text-transform: uppercase;
   letter-spacing: .015em;
 }
@@ -28,7 +28,7 @@
 .header strong {
   display: block;
   margin-top: 1.15cqw;
-  font: 400 9.12cqw/1 Arial, sans-serif;
+  font: 400 9.12cqw/1 var(--font-geist-sans);
   letter-spacing: -.055em;
 }
 .header small { font-size: .58em; margin-left: .035em; }
@@ -60,20 +60,20 @@
   color: white;
   border-radius: 4px;
   padding: 4px 6px;
-  font: 500 clamp(8px, 2.1cqw, 10px)/1.1 ui-monospace, monospace;
+  font: 500 clamp(8px, 2.1cqw, 10px)/1.1 var(--font-geist-mono);
   pointer-events: none;
 }
 .body dl {
   display: grid;
   grid-template-columns: 46.5% 1fr;
   margin: 3.9cqw 0 0;
-  font: 500 clamp(9px, 2.35cqw, 11px)/1.2 ui-monospace, monospace;
+  font: 500 clamp(9px, 2.35cqw, 11px)/1.2 var(--font-geist-mono);
   text-transform: uppercase;
 }
 .body dl div { display: flex; gap: .65em; }
 .body dl div:first-child { color: #777; }
 .body dd { margin: 0; }
-.body footer { margin-top: 1.25cqw; font: 400 clamp(8px, 2cqw, 10px)/1.2 Arial, sans-serif; color: #696967; }
+.body footer { margin-top: 1.25cqw; font: 400 clamp(8px, 2cqw, 10px)/1.2 var(--font-geist-sans); color: #696967; }
 .body a { color: inherit; text-underline-offset: 2px; }
 .card :focus-visible { outline: 2px solid #805753; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {

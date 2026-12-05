@@ -21,13 +21,14 @@ body {
   margin: 0;
   background: #fff;
   color: #0b0b0b;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+:where(button, input, select, textarea, dialog) { font-family: inherit; }
+:where(code, kbd, samp, pre) { font-family: var(--font-geist-mono), monospace; }
+
 .page {
-  max-width: 1680px;
-  margin-inline: auto;
   container-type: inline-size;
 }
 

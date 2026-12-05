@@ -6,7 +6,7 @@
   width:min(88.9%,1180px); margin-inline:auto;
   padding:clamp(40px,6vw,96px) 0 clamp(25px,3.5vw,56px);
 }
-.intro .label { margin:0; color:#51554e; font:550 11px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.115em; }
+.intro .label { margin:0; color:#51554e; font:550 11px/1.4 var(--font-geist-mono); text-transform:uppercase; letter-spacing:.115em; }
 .intro h1 { margin:16px 0; font-size:clamp(44px,5.4vw,84px); font-weight:575; line-height:.99; letter-spacing:-.065em; }
 .intro > p:last-child { max-width:42ch; margin:0; color:#4e524c; font-size:clamp(16px,1.35vw,20px); line-height:1.5; }
 .topics { max-width:930px; margin-top:clamp(44px,6.5vw,100px); }

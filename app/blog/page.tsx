@@ -1,13 +1,12 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AdmissionsForm } from "@/components/ui/admissions-form";
-import { countries } from "@/lib/data/admissions";
+import { AdmissionsPanel } from "@/components/ui/admissions-cta";
 import { articles, topics, type Article } from "@/lib/data/blog";
 import s from "./index.module.css";
 
 export const metadata = {
-  title: "The Redwood Blog | The Redwood School",
+  title: "Blog | The Redwood School",
   description: "Practical guides to AI engineering, data, machine learning, and careers from The Redwood School.",
 };
 
@@ -30,19 +29,6 @@ function ArticleCard({ article }: { article: Article }) {
       <h3>{article.title}</h3>
       <p className={s.excerpt}>{article.description}</p>
     </Link>
-  );
-}
-
-function AdvisorPanel() {
-  return (
-    <aside className={s.advisor} id="admissions" aria-labelledby="blog-advisor-title">
-      <div className={s.advisorCopy}>
-        <h2 id="blog-advisor-title">Thinking about a career change?</h2>
-        <p>Talk through the work you want to do, the skills you already have, and which Redwood program fits.</p>
-        <Image src="/assets/story/review.webp" alt="A pair of developers discussing a project" width={560} height={320} sizes="(max-width: 760px) 85vw, 430px" />
-      </div>
-      <AdmissionsForm countries={countries} />
-    </aside>
   );
 }
 
@@ -69,7 +55,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Params 
           <span>Choosing between data and AI?</span> <strong>Find your path <span aria-hidden="true">→</span></strong>
         </Link>
         <header className={s.masthead}>
-          <h1>The Redwood Blog<span aria-hidden="true">.</span></h1>
+          <h1>Blog<span aria-hidden="true">.</span></h1>
           <p>Field notes on building with data and AI, and finding your place in the work.</p>
         </header>
         <div id="guides" className={s.catalog}>
@@ -102,7 +88,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Params 
                 </div>
                 <div className={s.grid}>{(isFiltered ? row.entries : row.entries.slice(0, 3)).map(article => <ArticleCard key={article.slug} article={article} />)}</div>
               </section>
-              {!isFiltered && index === 1 && <AdvisorPanel />}
+              {!isFiltered && index === 1 && <AdmissionsPanel className={s.advisor}
+                title="Thinking about a career change?"
+                lead="Talk through the work you want to do, the skills you already have, and which program fits." />}
             </Fragment>
           ))}
           {!isFiltered && <aside className={s.projectLink}>

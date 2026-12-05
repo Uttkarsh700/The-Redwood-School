@@ -2,7 +2,7 @@
 .hero h1 { max-width: 13ch; font-size: clamp(50px, 5.1vw, 77px); line-height: .97; letter-spacing: -.067em; }
 .hero img { object-position: 53% center; }
 .annotation small,.annotation strong { display: block; }
-.annotation small,.projects small { font: 550 11px/1.35 ui-monospace, monospace; letter-spacing: .055em; text-transform: uppercase; }
+.annotation small,.projects small { font: 550 11px/1.35 var(--font-geist-mono); letter-spacing: .055em; text-transform: uppercase; }
 .annotation strong { margin: 6px 0; font-size: 17px; }
 .wages div:first-child { min-height: 78px; }
 .wages div:nth-child(2) { min-height: 139px; }
@@ -16,7 +16,7 @@
 .projects summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 15px; list-style: none; }
 .projects summary small { color: #506657; }
 .projects summary b { display: block; font-size: clamp(17px,1.45vw,21px); font-weight: 550; line-height: 1.16; letter-spacing: -.035em; margin-top: 6px; }
-.projects summary i { flex: none; font: 20px/1 Arial,sans-serif; }
+.projects summary i { flex: none; font: 20px/1 var(--font-geist-sans); }
 .projects summary i::before { content: "+"; }
 .projects details[open] summary i::before { content: "−"; }
 .projects details p { color: #55594f; font-size: 15px; margin-top: 12px; }

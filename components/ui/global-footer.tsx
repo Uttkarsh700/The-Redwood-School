@@ -5,8 +5,8 @@ import s from "./closing.module.css";
 
 const groups = [
   { title: "Programs", items: programs.map(program => [program.name, program.href]) },
-  { title: "Inside Redwood", items: [["Our Story", "/#our-story"], ["Learning Experience", "/#experience"], ["Career Support", "/#career-support"], ["Projects", "/#projects"]] },
-  { title: "Resources", items: [["Redwood Blog", "/blog"], ["Market Intelligence", "/#market-heading"], ["Career Guides", "/blog#guides"], ["Frequently Asked Questions", "/resources/faq"], ["Contact", "/#admissions"]] },
+  { title: "About the school", items: [["Our Story", "/#our-story"], ["Learning Experience", "/#experience"], ["Career Support", "/#career-support"], ["Projects", "/#projects"]] },
+  { title: "Resources", items: [["Blog", "/blog"], ["Market Intelligence", "/#market-heading"], ["Career Guides", "/blog#guides"], ["FAQs", "/resources/faq"], ["Contact", "/#admissions"]] },
 ];
 export function GlobalFooter() {
   return <footer className={s.footer}>

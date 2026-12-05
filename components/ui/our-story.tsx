@@ -8,19 +8,18 @@ export function OurStory() {
   return <section id="our-story" className={s.story} aria-labelledby="story-title">
     <div className={s.spread}>
       <header className={s.intro}>
-        <p className={s.kicker}><span className={s.mark} aria-hidden="true" />Inside Redwood / Our Story</p>
         <h2 id="story-title">The world is changing.<br />Education should too.</h2>
         <p>We built Redwood around a question. If you started with the work someone wants to do, how would you teach them?</p>
       </header>
 
-      <StoryFilm clip="planning" className={s.planning} name="Planning a project"
+      <StoryFilm clip="planning" className={s.planning}
         description="A woman maps out ideas with sticky notes on a glass wall."
         label="Our mission" caption="Make human potential limitless." />
-      <StoryFilm clip="prototype" className={s.prototype} name="Working through a build"
+      <StoryFilm clip="prototype" className={s.prototype}
         description="Two developers concentrate on their work at a shared desk." />
-      <StoryFilm clip="analysis" className={s.analysis} name="Reading the evidence"
+      <StoryFilm clip="analysis" className={s.analysis}
         description="An analyst makes notes alongside printed data charts." />
-      <StoryFilm clip="review" className={s.review} name="Reviewing code together"
+      <StoryFilm clip="review" className={s.review}
         description="Two programmers trace through a problem on their monitors."
         label="Our vision" caption="Build people who build the future." />
 

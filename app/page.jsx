@@ -51,7 +51,7 @@ function Hero() {
 export default function HomePage() {
   return (
     <main>
-      <Hero />
+      <div className={styles.heroFrame}><Hero /></div>
       <AnalyticsBento />
       <ProgramsSection />
       <RedwoodExperience />

@@ -31,7 +31,6 @@ export function ProgramsSection() {
   return <section id="programs" className={styles.section} aria-labelledby="programs-title">
     <div className={styles.panel}>
       <header className={styles.header}>
-        <p className={styles.kicker}>The Redwood School / Programs</p>
         <h2 id="programs-title">Choose your path<br />into Data &amp; AI.</h2>
         <p className={styles.subtitle}>Programs for beginners and tech professionals, built around live instruction, real projects, and career growth.</p>
       </header>

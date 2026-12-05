@@ -5,7 +5,6 @@
   padding:clamp(54px,6vw,100px) 0;
 }
 .inner { width:min(88%,1280px); margin-inline:auto; }
-.intro p { margin:0 0 14px; font:600 11px/1.4 ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:#bcbab6; }
 .intro h2 { margin:0; max-width:22ch; font-size:clamp(36px,4.2vw,68px); line-height:1.02; letter-spacing:-.062em; }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1vw,16px); margin-top:clamp(36px,4vw,66px); }
 .column { display:flex; flex-direction:column; gap:clamp(8px,1vw,16px); min-width:0; }
@@ -28,19 +27,19 @@
   100% { transform:translateX(-300%); }
 }
 .exercise { background:#fff; border-radius:9px; padding:clamp(12px,1.25vw,22px); }
-.file,.meetings small,.paper small,.film small { font:500 11px/1.35 ui-monospace,monospace; }
+.file,.meetings small,.paper small { font:500 11px/1.35 var(--font-geist-mono); }
 .file { display:flex; align-items:center; gap:7px; color:#555953; }
 .file .logo { width:17px; height:17px; }
-.exercise code { display:block; overflow-wrap:anywhere; margin:12px 0 20px; background:#f4f4f0; color:#425847; border-radius:4px; padding:8px; font:12px/1.5 ui-monospace,monospace; }
+.exercise code { display:block; overflow-wrap:anywhere; margin:12px 0 20px; background:#f4f4f0; color:#425847; border-radius:4px; padding:8px; font:12px/1.5 var(--font-geist-mono); }
 .exercise strong { display:block; font-size:clamp(14px,1.13vw,18px); letter-spacing:-.02em; }
 .bars,.distinct,.layers { margin-top:14px; }
 .bars { display:grid; gap:10px; }
-.bars>div { display:grid; grid-template-columns:4ch 1fr 4ch; align-items:center; gap:9px; font:12px/1.5 ui-monospace,monospace; }
+.bars>div { display:grid; grid-template-columns:4ch 1fr 4ch; align-items:center; gap:9px; font:12px/1.5 var(--font-geist-mono); }
 .bars i { background:#f2f2ec; border-radius:3px; overflow:hidden; }
 .bars em { display:block; height:12px; border-radius:3px; background:#b1bdaa; transform-origin:left; animation:draw .75s ease-out; transition:background .4s; }
 .bars em[data-highlight=true] { background:#4d775d; }
 .bars b { text-align:right; font-weight:550; }
-.distinct,.layers { text-align:center; font:12px/1.35 ui-monospace,monospace; }
+.distinct,.layers { text-align:center; font:12px/1.35 var(--font-geist-mono); }
 .distinct>div { display:flex; justify-content:center; gap:4px; }
 .distinct i,.layers>* { background:#e7ede4; color:#3e5b42; border-radius:4px; font-style:normal; padding:4px 8px; }
 .distinct>span { display:block; color:#66806a; margin:4px 0; }
@@ -62,7 +61,6 @@
 .shot { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .16s ease; }
 .shot[data-active=true] { opacity:1; }
 .film figcaption { position:absolute; inset:auto 0 0; display:grid; gap:7px; padding:42px 18px 18px; background:linear-gradient(transparent,#121211c9); color:white; }
-.film small { color:#e7e6e2; }
 .film strong { font-size:clamp(17px,1.35vw,23px); letter-spacing:-.035em; }
 .reel { display:flex; gap:4px; margin-top:4px; }
 .reel i { flex:1; height:2px; background:#ffffff52; }
@@ -113,9 +111,9 @@
 .pipeline span { display:grid; place-items:center; width:32px; height:32px; border-radius:8px; background:#fafbf8; transition:box-shadow .3s; }
 .pipeline span[data-active=true] { box-shadow:inset 0 0 0 2px #6c846e; }
 .grid .buildPreview p,.grid .reviewPreview p { margin:0; font-size:13px; line-height:1.4; }
-.buildPreview small { margin-right:8px; color:#546953; font:10px ui-monospace,monospace; }
+.buildPreview small { margin-right:8px; color:#546953; font:10px var(--font-geist-mono); }
 .reviewPreview strong { font-size:13px; }
-.reviewPreview code { padding:7px; border-radius:5px; background:#fffbf6; color:#4a5f48; font:11px/1.4 ui-monospace,monospace; overflow-wrap:anywhere; }
+.reviewPreview code { padding:7px; border-radius:5px; background:#fffbf6; color:#4a5f48; font:11px/1.4 var(--font-geist-mono); overflow-wrap:anywhere; }
 @media (min-width:1200px) {
   .grid { width:min(97vw,1610px); position:relative; left:50%; transform:translateX(-50%); grid-template-columns:minmax(0,.64fr) repeat(3,minmax(0,1fr)) minmax(0,.64fr); }
   .column { grid-row:1; }

@@ -22,7 +22,7 @@
   color: #f9f8f1;
 }
 .technicalLabel,.projectList small,.field,.state {
-  font: 550 11px/1.4 ui-monospace, monospace;
+  font: 550 11px/1.4 var(--font-geist-mono);
   letter-spacing: .065em;
   text-transform: uppercase;
 }
@@ -33,7 +33,7 @@
 .windowBar,.traceBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 17px; }
 .windowBar { background: #25322b; color: #fbfaf4; }
 .windowBar strong { font-size: 14px; font-weight: 580; }
-.windowBar code,.windowBar > span,.traceBar > span { font: 11px/1.4 ui-monospace,monospace; }
+.windowBar code,.windowBar > span,.traceBar > span { font: 11px/1.4 var(--font-geist-mono); }
 .windowBar code,.windowBar > span { color: #cad8cc; }
 .traceBody { padding: clamp(14px,1.8vw,24px); }
 .traceBody .requestQuestion { margin: 0 0 20px; max-width: 30ch; font-size: clamp(18px,1.6vw,23px); line-height: 1.2; letter-spacing: -.035em; }
@@ -43,7 +43,7 @@
 .stageList li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 26px; height: calc(100% + 12px); border-left: 1px solid #b7c2b3; pointer-events: none; }
 .stageList button,.inbox button,.traceBar button { font-family: inherit; color: inherit; cursor: pointer; }
 .stageList button { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; min-height: 45px; padding: 4px 2px; background: transparent; border: 0; font-size: 14px; font-weight: 580; }
-.stageList small { display: block; margin-top: 3px; font: 11px/1.2 ui-monospace,monospace; color: #536052; }
+.stageList small { display: block; margin-top: 3px; font: 11px/1.2 var(--font-geist-mono); color: #536052; }
 .pin { flex: none; width: 13px; height: 13px; border: 1px solid #899984; background: #f7f7f1; border-radius: 50%; }
 .stageList li[data-reached=true] .pin { background: #4a7456; border-color: #4a7456; }
 .stageList button[aria-pressed=true] .pin { box-shadow: 0 0 0 3px #c4d5bc; }
@@ -53,7 +53,7 @@
 .stageDetail strong,.reply strong { display: block; margin: 8px 0; font-size: clamp(17px,1.4vw,21px); line-height: 1.18; letter-spacing: -.035em; }
 .stageDetail p,.reply p { font-size: 14px; }
 .stageDetail small { display: block; margin: 14px 0 3px; color: #515d4d; font-size: 11px; }
-.stageDetail code { font: 12px/1.4 ui-monospace,monospace; }
+.stageDetail code { font: 12px/1.4 var(--font-geist-mono); }
 .traceBar { border-top: 1px solid #d8dcd0; padding-block: 8px; }
 .traceBar button { border: 1px solid #bfc9b7; background: white; border-radius: 5px; padding: 8px 11px; font-size: 13px; font-weight: 570; }
 .traceBar button:hover { background: #edf1e6; }
@@ -84,7 +84,7 @@
 .projectList summary { display: flex; gap: 12px; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
 .projectList summary b { display: block; margin-top: 5px; font-size: clamp(17px,1.5vw,22px); font-weight: 550; letter-spacing: -.035em; line-height: 1.16; }
 .projectList small { color: #516151; }
-.projectList summary i::before { content: "+"; font: 20px/1 Arial,sans-serif; }
+.projectList summary i::before { content: "+"; font: 20px/1 var(--font-geist-sans); }
 .projectList details[open] summary i::before { content: "−"; }
 .projectList details p,.artifacts { color: #51554d; font-size: 15px; }
 .projectList details p { margin-top: 10px; }

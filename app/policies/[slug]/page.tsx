@@ -33,7 +33,7 @@ async function getNotice({ params }: Props) {
 export async function generateMetadata(props: Props) { return { title: (await getNotice(props)).title + " | The Redwood School" }; }
 export default async function PolicyPage(props: Props) {
   const notice = await getNotice(props);
-  return <main className={s.page}><article><p className={s.label}>The Redwood School</p><h1>{notice.title}</h1><p className={s.intro}>{notice.intro}</p>
+  return <main className={s.page}><article><h1>{notice.title}</h1><p className={s.intro}>{notice.intro}</p>
     {notice.sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
     <footer><Link href="/#admissions">Contact admissions →</Link></footer></article></main>;
 }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AdmissionsForm } from "@/components/ui/admissions-form";
-import { countries } from "@/lib/data/admissions";
+import { AdmissionsPanel } from "@/components/ui/admissions-cta";
 import { analyticsProgram as program } from "@/lib/data/analytics-program";
 import { articles } from "@/lib/data/blog";
 import { modules, roles, faqs } from "./course-content";
@@ -84,7 +83,7 @@ export default function DataAnalyticsProgram() {
       </section>
 
       <section id="project" className={s.profile} aria-labelledby="portfolio-heading">
-        <h2 id="portfolio-heading">Your portfolio after Redwood</h2>
+        <h2 id="portfolio-heading">Your analytics portfolio</h2>
         <div className={s.profileGrid}><div><p className={s.small}>Featured portfolio project</p><h3>Business performance analysis</h3><p>Use a business dataset to investigate revenue, customer behavior, and product performance. Write a recommendation and show the technical work behind it.</p></div>
           <div><h4>Technical work</h4><ul className={s.chips}>{["Data quality checks", "SQL metrics", "Python exploration", "Reporting", "AI verification", "Recommendations"].map(label => <li key={label}>{label}</li>)}</ul>
             <details className={s.inlineDetails}><summary>See what you’ll build</summary><p>A documented SQL project, an analytical notebook, a business report, a visual analysis, a written case study, and a presentation.</p></details></div>
@@ -120,7 +119,7 @@ export default function DataAnalyticsProgram() {
           <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize portfolio projects into documented case studies.</li><li>Write resume entries that connect skills with project results.</li><li>Present your work clearly on LinkedIn and GitHub.</li><li>Practice technical questions and project walkthroughs.</li><li>Read job descriptions and plan applications for suitable roles.</li></ul></details><img className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
       </section>
 
-      <section className={s.certificate} id="certificate"><header className={s.center}><h2>A Redwood certificate to share with your portfolio.</h2><p>After you meet the completion requirements, add your certificate to LinkedIn and link it to a case study that shows your work.</p></header>
+      <section className={s.certificate} id="certificate"><header className={s.center}><h2>Your certificate of completion.</h2><p>After you meet the completion requirements, add your certificate to LinkedIn and link it to a case study that shows your work.</p></header>
         <figure><a href={certificate}><Image src={certificate} alt="Sample Redwood Certificate of Completion for the Data Analytics & AI Program" width={1448} height={1086} unoptimized /></a>
           <figcaption><a className={s.outline} href={certificate}>View sample certificate ↗</a><p>A Redwood certificate recognizes program completion. University degrees, government accreditation, and third-party certifications are separate credentials.</p></figcaption></figure>
       </section>
@@ -133,7 +132,7 @@ export default function DataAnalyticsProgram() {
         </div>
         <aside className={s.interview}><p>Think like an analyst</p><h3>“Your dashboard and the finance report disagree. What would you check first?”</h3><p>Understanding where a number came from is part of the job. How would you narrow down the difference?</p><details className={s.inlineDetails}><summary>Work through the answer</summary><p>Compare date ranges, filters, data sources, and metric definitions. Trace an order through both reports, checking for duplicates, missing transactions, refunds, and differences in grouping.</p></details></aside>
       </section>
-      <section className={s.reading}><div className={s.sectionTitle}><div><h2>From the Redwood Blog</h2><p>Practical perspectives on analytical work and building a career in data.</p></div><Link className={s.outline} href="/blog">Explore all articles ↗</Link></div>
+      <section className={s.reading}><div className={s.sectionTitle}><div><h2>Related articles</h2><p>Practical perspectives on analytical work and building a career in data.</p></div><Link className={s.outline} href="/blog">Explore all articles ↗</Link></div>
         <div>{reading.map(article => <Link key={article.slug} href={"/blog/" + article.slug}><figure><Photo src={article.cover} alt={article.alt} sizes="(max-width: 670px) 90vw, 31vw" /></figure><small>{article.category}</small><h3>{article.title}</h3><p>{article.description}</p></Link>)}</div>
       </section>
 
@@ -145,10 +144,10 @@ export default function DataAnalyticsProgram() {
       </section>
       <aside className={s.enrollment} id="enrollment"><div><h3>Know what to expect before you enroll.</h3><p>Confirm the learning commitment, cost, and program requirements with admissions.</p><Link href="/policies/terms">View enrollment terms ↗</Link></div>
         <ol><li><b>Schedule.</b> Confirm the start date, time zone, live classes, and independent work.</li><li><b>Payments and tools.</b> Get the payment dates, total cost, and required subscriptions in writing.</li><li><b>Changes and refunds.</b> Ask about deferrals, availability, cancellation, and the <Link href="/policies/refunds">refund policy</Link>.</li><li><b>Completion and support.</b> Review the project requirements for a certificate and which career services your cohort offers. Employers make hiring decisions.</li></ol></aside>
-      <section className={s.consult} id="admissions"><div><h2>Considering a career in data?<br />Let’s talk about your next step.</h2>
-        <p>Tell us about your background and what you’d like to achieve. An advisor can help you decide whether the program fits your goals.</p>
-        <ul><li>Curriculum, projects, and live class times</li><li>Portfolio development and career preparation</li><li>Tuition and available payment arrangements</li></ul>
-        <img src="/assets/programs/doodle-reading-side.webp" alt="" /></div><AdmissionsForm countries={countries} initialProgram={program.name} /></section>
+      <AdmissionsPanel className={s.consult} initialProgram={program.name}
+        title="Considering a career in data?"
+        lead="Talk through the kind of work you want to do and what it takes to get there. An advisor can walk you through your first analytics project and a typical week of classes."
+        topics={["Curriculum and live class times", "Portfolio and career preparation", "Tuition and payment options"]} />
       <section className={s.faq} id="program-faq"><div className={s.sectionTitle}><h2>Program FAQ</h2><Link className={s.outline} href="/resources/faq">All FAQs ↗</Link></div>
         {faqs.map(([question, answer]) => <details key={question}><summary>{question}<i aria-hidden="true" /></summary><p>{answer}</p></details>)}<p className={s.faqEnd}>Still have questions? <a href="#admissions">Speak with admissions →</a></p></section>
       <RelatedPrograms currentId={program.id} />

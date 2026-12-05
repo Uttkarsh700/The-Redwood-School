@@ -65,7 +65,7 @@ function AssistantComposer({ prompt, running }: { prompt: string; running: boole
     }, 50);
     return () => window.clearInterval(timer);
   }, [prompt, running]);
-  return <div className={s.composer} role="img" aria-label={"Redwood Learning Assistant prompt: " + prompt}>
+  return <div className={s.composer} role="img" aria-label={"Learning Assistant prompt: " + prompt}>
     <span className={s.prompt} aria-hidden="true">{running ? prompt.slice(0, length) : prompt}<i /></span>
     <span className={s.composerActions} aria-hidden="true"><span>＋</span><b>
       <svg viewBox="0 0 18 16" width="16" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M2 7v2m3-5v8m4-11v14m4-11v8m3-5v2"/></svg>Talk
@@ -119,7 +119,7 @@ export function RedwoodExperience() {
   const prompt = prompts[Math.floor(tick / 2) % prompts.length];
   const meeting = Math.floor(tick / 3) % meetings.length;
   return <section id="experience" className={s.section} aria-labelledby="experience-title"><div className={s.inner}>
-    <header className={s.intro}><p>The Redwood Experience</p><h2 id="experience-title">Learn, study, build, connect.<br />All in one place.</h2></header>
+    <header className={s.intro}><h2 id="experience-title">Learn, study, build, connect.<br />All in one place.</h2></header>
     <div ref={grid} className={s.grid} data-running={running}>
       <div className={s.column}>
         <article className={s.practice}><h3>Hands-on practice in every lesson.</h3>
@@ -143,7 +143,7 @@ export function RedwoodExperience() {
       <div className={s.column}>
         <DynamicFrameLayout scene={tick} running={running} />
         <article className={s.assistant}><h3>A second pair of eyes on your code.</h3>
-          <div className={s.assistantDemo}><span className={s.assistantName}><svg viewBox="0 0 55 68" width="15" height="17" aria-hidden="true"><path d="M19 12 H48 V33 H35 V45 H21 V57 H7 V37 H27 Q31 37 31 28 V23 H19 Z" fill="#e64240"/></svg>Redwood Learning Assistant</span>
+          <div className={s.assistantDemo}><span className={s.assistantName}><svg viewBox="0 0 55 68" width="15" height="17" aria-hidden="true"><path d="M19 12 H48 V33 H35 V45 H21 V57 H7 V37 H27 Q31 37 31 28 V23 H19 Z" fill="#e64240"/></svg>Learning Assistant</span>
             <AssistantComposer key={prompt} prompt={prompt} running={running} /></div>
         </article>
       </div>
