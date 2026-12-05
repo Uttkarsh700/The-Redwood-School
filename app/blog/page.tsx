@@ -107,7 +107,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Params 
           ))}
           {!isFiltered && <aside className={s.projectLink}>
             <h2>See what you could build.</h2>
-            <Link href="/#projects">Explore the projects <span aria-hidden="true">↗</span></Link>
+            <Link className={s.projectAction} href="/#projects">Explore the projects <span aria-hidden="true">↗</span></Link>
           </aside>}
         </div>
       </div>
