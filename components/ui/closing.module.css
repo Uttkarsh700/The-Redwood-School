@@ -32,8 +32,7 @@
 .phone { grid-template-columns:98px minmax(0,1fr); }
 .form .consent { display:flex; align-items:flex-start; gap:8px; font-size:12px; font-weight:400; line-height:1.4; color:#4d504a; }
 .consent input { flex:none; width:16px; height:16px; margin:1px 0 0; accent-color:#242723; }
-.primary { display:inline-flex; align-items:center; justify-content:center; min-height:45px; border:0; padding:10px 18px; border-radius:6px; background:#191b19; color:white; font-size:15px; font-weight:600; text-decoration:none; cursor:pointer; }
-.primary:hover { background:#393c37; } .primary:disabled { opacity:.58; cursor:wait; }
+.primary { composes: primary from "./action.module.css"; }
 .form .privacy { max-width:46ch; font-size:11px; color:#656760; }
 .form .error { color:#9b222a; }
 .privacy a { color:inherit; }
