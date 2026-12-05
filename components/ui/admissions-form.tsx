@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { consentText, programChoices, type CountryOption } from "@/lib/data/admissions";
+import { consentText, paymentPreferences, programChoices, type CountryOption } from "@/lib/data/admissions";
 import s from "./closing.module.css";
 
-export function AdmissionsForm({ countries }: { countries: CountryOption[] }) {
+export function AdmissionsForm({ countries, initialProgram = "", offerGuide = false }: { countries: CountryOption[]; initialProgram?: string; offerGuide?: boolean }) {
   const [status, setStatus] = useState<"idle" | "sending" | "received">("idle");
   const [error, setError] = useState("");
   const [booking, setBooking] = useState<string | null>(null);
@@ -24,15 +24,24 @@ export function AdmissionsForm({ countries }: { countries: CountryOption[] }) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy.current) return;
-    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
     busy.current = true;
     setStatus("sending");
     setError("");
     try {
       const res = await fetch("/api/admissions", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, consent: fields.consent === "on" }) });
+        body: JSON.stringify({ ...fields, consent: fields.consent === "on", requestGuide: fields.requestGuide === "on" }) });
       const result = await res.json();
-      if (!res.ok || !result.received) throw new Error(result.error || "We couldn’t save your inquiry. Please try again.");
+      if (!res.ok || !result.received) {
+        const field = typeof result.field === "string" ? form.elements.namedItem(result.field) : null;
+        if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+          field.setCustomValidity(result.error);
+          field.reportValidity();
+          field.setCustomValidity("");
+        }
+        throw new Error(result.error || "We couldn’t save your inquiry. Please try again.");
+      }
       setBooking(result.bookingUrl);
       setStatus("received");
     } catch (failure) {
@@ -43,13 +52,13 @@ export function AdmissionsForm({ countries }: { countries: CountryOption[] }) {
   }
   if (status === "received") return <div className={s.confirmation}>
     <span className={s.checkmark} aria-hidden="true">✓</span>
-    <h3 ref={confirmation} tabIndex={-1}>Your next chapter starts here.</h3>
-    <p>Thank you for connecting with Redwood. Your inquiry has been received. Our admissions team will be in touch to discuss your goals and next steps.</p>
+    <h3 ref={confirmation} tabIndex={-1}>Thank you for your interest in Redwood.</h3>
+    <p>We’ve received your details. Our admissions team will contact you to discuss your goals and the program.</p>
     {booking && <a className={s.primary} href={booking}>Choose an appointment ↗</a>}
   </div>;
   return <form className={s.form} onSubmit={submit} aria-labelledby="admissions-form-title" aria-busy={status === "sending"}>
     <h3 id="admissions-form-title">Let’s get to know you.</h3>
-    <p>Tell us a little about yourself, and we’ll help you find your direction.</p>
+    <p>Share a few details and speak with our admissions team about your learning goals.</p>
     <div className={s.nameRow}>
       <label>First name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label>
       <label>Last name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label>
@@ -61,11 +70,14 @@ export function AdmissionsForm({ countries }: { countries: CountryOption[] }) {
         <input id="admission-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} /></div></div>
     <label>Country of residence<select name="country" defaultValue="" autoComplete="country" required>
       <option disabled value="">Choose country</option>{countries.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
-    <label>Program of interest<select name="program" defaultValue="" required>
+    <label>Program of interest<select name="program" defaultValue={initialProgram} required>
       <option disabled value="">Choose program</option>{programChoices.map(name => <option key={name}>{name}</option>)}</select></label>
+    {initialProgram && <label>Payment topic <small>(optional)</small><select id="payment-preference" name="paymentPreference" defaultValue="">
+      <option value="">No preference</option>{Object.entries(paymentPreferences).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>}
+    {offerGuide && <label className={s.consent}><input id="request-program-guide" type="checkbox" name="requestGuide" /><span>I’d like a program guide for my selected program.</span></label>}
     <label className={s.consent}><input type="checkbox" name="consent" required /><span>{consentText}</span></label>
     {error && <p role="alert" className={s.error}>{error}</p>}
-    <button type="submit" className={s.primary} disabled={status === "sending"}>{status === "sending" ? "Sending inquiry…" : "Book a call ↗"}</button>
+    <button type="submit" className={s.primary} disabled={status === "sending"}>{status === "sending" ? "Sending inquiry…" : "Request a call ↗"}</button>
     <p className={s.privacy}>Your information will be handled in accordance with our <Link href="/policies/privacy">Privacy Policy</Link>.</p>
   </form>;
 }
