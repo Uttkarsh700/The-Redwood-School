@@ -1,0 +1,87 @@
+export const modules = [
+  {
+    month: 1,
+    title: "Data Analytics Foundations",
+    tools: "Excel · Google Sheets · Data dictionaries",
+    lesson: "Learn how data is collected, structured, interpreted, and used to solve business problems. Understand common data types, analytical workflows, business metrics, data quality, and the fundamentals of descriptive statistics.",
+    work: "A structured dataset with documented quality checks, business definitions, and an initial analytical summary.",
+  },
+  {
+    month: 1,
+    title: "Excel for Business Analytics",
+    tools: "Microsoft Excel · Pivot tables · Power Query fundamentals",
+    lesson: "Develop practical spreadsheet skills for cleaning, transforming, analyzing, and reporting business information. Work with formulas, lookup functions, conditional logic, pivot tables, and visual summaries.",
+    work: "A business performance workbook with calculations, data validation, and a management report.",
+  },
+  {
+    month: 2,
+    title: "SQL and Relational Databases",
+    tools: "SQL · PostgreSQL",
+    lesson: "Learn how information is stored in relational databases and how analysts retrieve it. Write queries to filter, aggregate, organize, and investigate business data.",
+    work: "A documented collection of SQL queries that answers practical business questions.",
+  },
+  {
+    month: 2,
+    title: "Advanced SQL and Business Analysis",
+    tools: "SQL joins · CTEs · Window functions",
+    lesson: "Work across multiple tables using joins, subqueries, common table expressions, and window functions. Learn to prevent duplicate counting, investigate inconsistencies, and calculate meaningful business metrics.",
+    work: "A customer, product, or revenue analysis project using a relational dataset.",
+  },
+  {
+    month: 3,
+    title: "Python for Data Analytics",
+    tools: "Python · NumPy · pandas · Jupyter · Matplotlib · Seaborn",
+    lesson: "Use Python to work with datasets more efficiently. Learn data manipulation, missing-value handling, exploratory analysis, descriptive statistics, and repeatable analytical workflows.",
+    work: "A reproducible exploratory data analysis notebook with documented findings and visualizations.",
+  },
+  {
+    month: 3,
+    title: "Applied AI for Data Analytics",
+    tools: "AI assistants · Prompt engineering · Python · SQL",
+    lesson: "Learn how AI can assist with analytical questions, code development, data exploration, and reporting. Practice writing effective prompts, checking generated outputs, identifying errors, and protecting sensitive information.",
+    work: "An AI-assisted analytical workflow with documented prompts, validation steps, and independently verified results.",
+  },
+  {
+    month: 4,
+    title: "Business Intelligence and Data Storytelling",
+    tools: "Power BI · Data visualization · Business metrics · DAX fundamentals",
+    lesson: "Learn how to translate analytical findings into clear visual reports. Select appropriate charts, define performance indicators, build interactive reporting experiences, and communicate insights to business audiences.",
+    work: "An analytical reporting project with documented metrics and practical business recommendations.",
+  },
+  {
+    month: 4,
+    title: "Capstone Project and Career Preparation",
+    tools: "Excel · SQL · Python · Power BI · GitHub",
+    lesson: "Apply your technical skills to an end-to-end analytical problem. Prepare the data, develop the analysis, communicate the findings, document your methodology, and present your project as part of your professional portfolio.",
+    work: "A completed portfolio case study, technical documentation, and a professional project presentation.",
+  },
+];
+
+export const roles = [
+  ["Data Analyst", "Investigate datasets, identify trends, and communicate findings that support business decisions.", "SQL · Python · Data analysis"],
+  ["Business Intelligence Analyst", "Translate business questions into reports, performance metrics, and visual insights that teams can use.", "Power BI · SQL · Reporting"],
+  ["Operations Analyst", "Examine operational performance, identify inefficiencies, and help businesses improve their processes.", "Excel · Statistics · Business metrics"],
+  ["Reporting Analyst", "Develop reliable reporting processes, monitor performance indicators, and present information clearly.", "Excel · Data visualization · SQL"],
+];
+
+export const faqs = [
+  ["What is the Data Analytics & AI program?", "It is a four-month professional learning program designed to develop foundational analytical skills, practical experience with data tools, AI-assisted workflows, and a professional portfolio."],
+  ["Who is this program designed for?", "The program is designed for beginners, career changers, recent graduates, and working professionals who want to develop practical data analytics skills."],
+  ["Do I need previous coding experience?", "No previous coding experience is required. The program introduces technical concepts progressively, starting with the foundations before moving into SQL, Python, and applied analytics."],
+  ["How long does the program take?", "The program is structured across four months. Your individual learning commitment will depend on the class schedule, practical exercises, projects, and your previous experience."],
+  ["Are the classes live or prerecorded?", "The program is built around live online instruction, supported by practical learning materials and independent work. Recording availability and access arrangements will be confirmed before enrollment."],
+  ["Can I study while working full-time?", "The program is intended to be accessible to working professionals. Discuss your availability, time zone, and expected learning commitment with admissions to determine whether the cohort schedule works for you."],
+  ["What tools will I learn?", "The planned program includes Excel, SQL, Python, pandas, data visualization tools, Power BI, and AI assistants. The approved syllabus will contain the complete technology and learning-resource list."],
+  ["How will I use AI during the program?", "You'll explore how AI can support data exploration, query writing, code development, and communication. You'll also learn how to validate generated outputs and avoid relying on incorrect or unsupported results."],
+  ["Will I work on practical projects?", "Yes. Practical work is an important part of the learning experience. You'll apply analytical techniques to business scenarios and develop documented projects that demonstrate your skills."],
+  ["What will I include in my portfolio?", "Your portfolio is intended to contain analytical notebooks, SQL projects, business reports, visual analytics work, and a capstone case study."],
+  ["What equipment do I need?", "You'll need a computer suitable for the required analytical tools, reliable internet access, and the ability to participate in live online sessions. Specific software and operating-system requirements will be provided before enrollment."],
+  ["What career support is available?", "Redwood's planned career support includes portfolio development, resume optimization, LinkedIn and GitHub guidance, interview preparation, and job-search guidance. The exact service scope and availability will be confirmed before enrollment."],
+  ["What jobs can I prepare for?", "The program develops foundational skills relevant to roles such as Data Analyst, Reporting Analyst, Business Intelligence Analyst, and Operations Analyst. Individual eligibility depends on your experience, qualifications, skills, and employer requirements."],
+  ["Does Redwood guarantee employment?", "No. Redwood provides learning and career-development support, but employment decisions are made by employers. Job offers, salaries, and career outcomes cannot be guaranteed."],
+  ["Will I receive a certificate?", "Learners who meet the program's approved completion requirements receive a Redwood Certificate of Completion."],
+  ["How much does the program cost?", "The current upfront tuition is $5,950 USD. Any applicable alternative payment arrangements and additional charges will be disclosed before enrollment."],
+  ["Can I pay in installments?", "Flexible payment arrangements may be available. Speak with admissions to confirm available plans, payment dates, total payable amounts, and applicable conditions."],
+  ["What is the refund policy?", "The applicable cancellation and refund terms will be provided in your enrollment agreement before you make a payment."],
+  ["How do I apply?", "Book or request a call with admissions to discuss your goals, the curriculum, cohort availability, payment arrangements, and enrollment requirements."],
+];
