@@ -13,9 +13,9 @@ type NavLink = { label: string; href: string; detail?: string; image?: string };
 type Menu = { label: string; links?: NavLink[]; cards?: boolean };
 
 const programPhotos: Record<string, string> = {
-  "01": "/assets/programs/analytics-studio.webp",
-  "02": "/assets/experience/code-review.jpg",
-  "03": "/assets/programs/applied-engineering-studio.webp",
+  "01": "/assets/programs/menu-analytics.webp",
+  "02": "/assets/programs/menu-science.webp",
+  "03": "/assets/programs/menu-engineering.webp",
 };
 
 const siteMenus: Menu[] = [
@@ -52,7 +52,7 @@ function ProgramChoices({ close, startQuiz }: { close: () => void; startQuiz: ()
           <h2>{audience}</h2>
           <ul className={s.links}>{programs.filter(program => program.audience === audience).map(program => (
             <li key={program.id}><Link href={program.href} onClick={close}>
-              <img src={programPhotos[program.id]} alt="" />
+              <img src={programPhotos[program.id]} width="48" height="48" alt="" />
               <span>{program.name}<small>{program.duration}</small></span>
             </Link></li>
           ))}</ul>
@@ -69,13 +69,14 @@ function Dropdown({ menu, index, direction, pointer, close, startQuiz }: {
 }) {
   const reduced = useReducedMotion();
   const present = useIsPresent();
+  const compact = menu.label === "Resources";
   return (
-    <motion.div className={s.flyout} data-programs={index === 0 || undefined} id="redwood-dropdown" role="region"
+    <motion.div className={s.flyout} data-programs={index === 0 || undefined} data-compact={compact || undefined} id="redwood-dropdown" role="region"
       aria-labelledby={"redwood-tab-" + index} inert={!present}
       initial={{ opacity: 0, y: reduced ? 0 : 6 }} animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: reduced ? 0 : 4 }} transition={{ duration: reduced ? 0 : .15 }}>
-      <motion.span aria-hidden="true" className={s.pointer} initial={false} animate={{ left: pointer }}
-        transition={{ duration: reduced ? 0 : .2 }} />
+      {!compact && <motion.span aria-hidden="true" className={s.pointer} initial={false} animate={{ left: pointer }}
+        transition={{ duration: reduced ? 0 : .2 }} />}
       <div className={s.surface}>
         <motion.div key={menu.label} initial={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : direction * 36 }}
           animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : .2, ease: "easeOut" }}>
@@ -84,7 +85,6 @@ function Dropdown({ menu, index, direction, pointer, close, startQuiz }: {
               <Link href={link.href} onClick={close}>
                 {link.image && <img src={link.image} alt="" />}
                 <span>{link.label}{link.detail && <small>{link.detail}</small>}</span>
-                {!menu.cards && <span aria-hidden="true" className={s.resourceArrow}>→</span>}
               </Link>
             </li>)}
           </ul>}
@@ -170,12 +170,12 @@ function Navigation({ pathname }: { pathname: string }) {
     return () => document.removeEventListener("keydown", escape);
   }, [open, mobileOpen]);
 
-  const logo = <img src="/assets/redwood.svg" alt={isProgram ? "The Redwood School" : ""} width="340" height="75" />;
   return (<>
     <header ref={header} className={s.header} data-course={isProgram || undefined} data-blog={pathname === "/blog" || undefined}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus(); }}>
-      {isProgram ? <span className="brand">{logo}</span> :
-        <Link className="brand" href="/" aria-label="The Redwood School home" onClick={closeMenus}>{logo}</Link>}
+      <Link className="brand" href="/" aria-label="The Redwood School home" onClick={closeMenus}>
+        <img src="/assets/redwood.svg" alt="" width="340" height="75" />
+      </Link>
       {!isProgram && <button ref={mobileToggle} className={s.toggle} type="button" aria-expanded={mobileOpen}
         aria-controls="primary-navigation" aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
         onClick={() => { setMobileOpen(!mobileOpen); setOpen(null); }}>
@@ -209,9 +209,9 @@ function Navigation({ pathname }: { pathname: string }) {
             if (open === index) nav.current?.querySelector<HTMLAnchorElement>("#redwood-dropdown a")?.focus();
             else { focusPanel.current = true; select(index); }
           }}>
-          {menu.label}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          {menu.label}{menu.label !== "Resources" && <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          </svg>}
         </button>)}
         <AnimatePresence>
           {open !== null && <Dropdown index={open} menu={menus[open]} direction={direction} pointer={pointer} close={closeMenus}
