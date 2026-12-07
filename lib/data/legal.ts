@@ -33,9 +33,6 @@ export const legalDetails = {
   refundSchedule: confirmed(process.env.REDWOOD_APPROVED_REFUND_SCHEDULE),
 };
 
-export const approvedForPublication = process.env.REDWOOD_LEGAL_APPROVED === "true"
-  && Object.values(legalDetails).every(Boolean);
-
 export const legalGroups = [
   { title: "Legal documents", entries: [
     { label: "Privacy Policy", id: "privacy-policy" },
