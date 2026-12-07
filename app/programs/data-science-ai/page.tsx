@@ -153,8 +153,8 @@ export default function DataScienceProgram() {
         </div>
         <details className={s.inclusions}><summary>What’s included in your program</summary><ul>{["Live technical instruction", "Structured exercises in Python and statistics", "Machine learning and deep learning projects", "Technical guidance and project feedback", "Professional portfolio and capstone development", "Resume, GitHub, LinkedIn, and interview preparation", "A certificate upon meeting completion requirements"].map(item => <li key={item}>{item}</li>)}</ul></details>
       </section>
-      <aside className={s.enrollment} id="enrollment"><div><h3>Before you enroll.</h3><p>Ask admissions to walk you through the agreement and answer questions about your cohort.</p><Link href="/policies/terms">View enrollment terms ↗</Link></div>
-        <ol><li>Confirm the live schedule, time zone, and independent study commitment.</li><li>Review laptop requirements, cloud notebooks, subscriptions, and any charges.</li><li>Check the payment schedule, deferral options, and <Link href="/policies/refunds">refund policy</Link>.</li><li>Confirm capstone assessment, certificate requirements, and available career services.</li></ol></aside>
+      <aside className={s.enrollment} id="enrollment"><div><h3>Before you enroll.</h3><p>Ask admissions to walk you through the agreement and answer questions about your cohort.</p><Link href="/policies#terms-of-service">View enrollment terms ↗</Link></div>
+        <ol><li>Confirm the live schedule, time zone, and independent study commitment.</li><li>Review laptop requirements, cloud notebooks, subscriptions, and any charges.</li><li>Check the payment schedule, deferral options, and <Link href="/policies#refund-policy">refund policy</Link>.</li><li>Confirm capstone assessment, certificate requirements, and available career services.</li></ol></aside>
       <AdmissionsPanel className={s.consult} initialProgram={program.name} offerGuide
         title="Considering a career in data science?"
         lead="Talk through the mathematics, see what the projects involve, and find out how the schedule fits your working week."

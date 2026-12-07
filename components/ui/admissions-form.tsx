@@ -80,6 +80,6 @@ export function AdmissionsForm({ countries, initialProgram = "", offerGuide = fa
     <label className={s.consent}><input type="checkbox" name="consent" required /><span>{consentText}</span></label>
     {error && <p role="alert" className={s.error}>{error}</p>}
     <button type="submit" className={s.primary} disabled={status === "sending"}>{status === "sending" ? "Sending inquiry…" : <>Request a call <span aria-hidden="true">↗</span></>}</button>
-    <p className={s.privacy}>Learn how we use your details in our <Link href="/policies/privacy">Privacy Policy</Link>.</p>
+    <p className={s.privacy}>Learn how we use your details in our <Link href="/policies#privacy-policy">Privacy Policy</Link>.</p>
   </form>;
 }

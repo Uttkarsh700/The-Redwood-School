@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { programs } from "@/lib/data/programs";
-import { CookieSettings, CopyrightYear } from "./cookie-settings";
+import { CopyrightYear } from "./cookie-settings";
 import s from "./closing.module.css";
 
 const groups = [
@@ -18,7 +18,7 @@ export function GlobalFooter() {
       </nav>)}
     </div>
     <div className={s.legal}><small>© <CopyrightYear initial={new Date().getUTCFullYear()} /> The Redwood School. All rights reserved.</small>
-      <div><Link href="/policies/terms">Terms of Use</Link><Link href="/policies/privacy">Privacy Policy</Link>
-        <Link href="/programs/data-analytics-ai#enrollment">Enrollment Terms</Link><Link href="/policies/refunds">Refund Policy</Link><CookieSettings /></div></div>
+      <div><Link href="/policies#terms-of-service">Terms of Service</Link><Link href="/policies#privacy-policy">Privacy Policy</Link>
+        <Link href="/policies#terms-of-service">Enrollment Terms</Link><Link href="/policies#refund-policy">Refund Policy</Link><Link href="/policies#cookie-settings">Cookie settings</Link></div></div>
   </footer>;
 }
