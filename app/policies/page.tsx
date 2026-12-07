@@ -3,19 +3,22 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { LegalCallout, LegalLayout, LegalPagination } from "@/components/legal/legal-layout";
 import s from "@/components/legal/legal.module.css";
-import { approvedForPublication, legalDetails, legalGroups, legalId, type LegalHeading } from "@/lib/data/legal";
+import { approvedForPublication, legalDetails, legalGroups, legalId, type DocumentId, type LegalHeading } from "@/lib/data/legal";
 import { policies } from "./content";
+
+const publishedDocuments = new Set<DocumentId>(["privacy-policy", "terms-of-service", "cookie-settings"]);
+const previewDrafts = process.env.NODE_ENV === "development" && !approvedForPublication;
 
 export const metadata: Metadata = {
   title: "Redwood Legal Center | The Redwood School",
   description: "Read Redwood’s privacy, website and enrollment policies and manage your cookie preferences.",
   alternates: { canonical: "/policies" },
-  robots: approvedForPublication ? undefined : { index: false, follow: true },
+  robots: previewDrafts ? { index: false, follow: true } : undefined,
 };
 
 const documents = [...legalGroups[0].entries, ...legalGroups[1].entries].map(entry => {
   const policy = policies[entry.id];
-  const visible = approvedForPublication || process.env.NODE_ENV === "development" || entry.id === "cookie-settings";
+  const visible = publishedDocuments.has(entry.id) || approvedForPublication || previewDrafts;
   const sections = visible ? policy.sections.map(section => ({
     ...section, id: entry.id + "--" + legalId(section.title),
   })) : [];
@@ -37,10 +40,8 @@ export default async function LegalCenterPage() {
   await connection();
   return <LegalLayout headings={headings}>
     <h1 className="sr-only">Redwood Legal Center</h1>
-    {!approvedForPublication && <LegalCallout title="Publication pending">
-      <p>{process.env.NODE_ENV === "development"
-        ? "You’re viewing the draft policies. Their effective date and business details are awaiting confirmation."
-        : <>Redwood is confirming its policy details. For enrollment or privacy questions, <Link href="/#admissions">contact admissions</Link>.</>}</p>
+    {previewDrafts && <LegalCallout title="Publication pending">
+      <p>You’re viewing the draft policies. Their effective date and business details are awaiting confirmation.</p>
     </LegalCallout>}
     {documents.map((doc, index) => <article key={doc.id} id={doc.id} tabIndex={-1} aria-labelledby={doc.id + "-title"} className={s.prose}>
       <h2 id={doc.id + "-title"}>{doc.label}</h2>
