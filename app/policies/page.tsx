@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { LegalCallout, LegalLayout, LegalPagination } from "@/components/legal/legal-layout";
 import s from "@/components/legal/legal.module.css";
 import { approvedForPublication, legalDetails, legalGroups, legalId, type LegalHeading } from "@/lib/data/legal";
@@ -31,7 +32,9 @@ function neighbor(index: number) {
   return doc ? { title: doc.label, href: "#" + doc.id } : undefined;
 }
 
-export default function LegalCenterPage() {
+export default async function LegalCenterPage() {
+  // Keep the build from freezing the policy state before production settings are available.
+  await connection();
   return <LegalLayout headings={headings}>
     <h1 className="sr-only">Redwood Legal Center</h1>
     {!approvedForPublication && <LegalCallout title="Publication pending">
