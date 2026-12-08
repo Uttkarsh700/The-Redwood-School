@@ -1,4 +1,5 @@
 export const contactEmail = "contact@theredwoodschool.com";
+export const enquiriesEmail = "enquiries@theredwoodschool.com";
 
 export const socialProfiles = [
   { id: "youtube", name: "YouTube", url: process.env.REDWOOD_YOUTUBE_URL },

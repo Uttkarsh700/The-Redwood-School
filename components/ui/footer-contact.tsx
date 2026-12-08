@@ -1,10 +1,13 @@
-import { contactEmail, socialProfiles } from "@/lib/data/contact";
+import { contactEmail, enquiriesEmail, socialProfiles } from "@/lib/data/contact";
 import s from "./closing.module.css";
 
 export function FooterContact() {
   return <section className={s.footerContact} aria-label="Contact & Support">
     <h2>Contact &amp; Support</h2>
-    <a className={s.supportEmail} href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    <dl>
+      <div><dt>General enquiries</dt><dd><a className={s.supportEmail} href={`mailto:${enquiriesEmail}`}>{enquiriesEmail}</a></dd></div>
+      <div><dt>Support</dt><dd><a className={s.supportEmail} href={`mailto:${contactEmail}`}>{contactEmail}</a></dd></div>
+    </dl>
     <ul aria-label="Social media">
       {socialProfiles.map(({ id, name, url }) => {
         const icon = <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
