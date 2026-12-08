@@ -5,18 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { analyticsProgram } from "@/lib/data/analytics-program";
+import { enquiriesEmail } from "@/lib/data/contact";
 import { programs } from "@/lib/data/programs";
-import { ProgramQuiz } from "./program-quiz";
 import s from "./site-header.module.css";
 
 type NavLink = { label: string; href: string; detail?: string; image?: string };
 type Menu = { label: string; links?: NavLink[]; cards?: boolean };
-
-const programPhotos: Record<string, string> = {
-  "01": "/assets/programs/menu-analytics.webp",
-  "02": "/assets/programs/menu-science.webp",
-  "03": "/assets/programs/menu-engineering.webp",
-};
 
 const siteMenus: Menu[] = [
   { label: "Programs" },
@@ -44,28 +38,27 @@ const courseLinks = [
   ["Tuition", "#tuition"], ["FAQs", "#program-faq"],
 ] as const;
 
-function ProgramChoices({ close, startQuiz }: { close: () => void; startQuiz: () => void }) {
+function ProgramChoices({ close }: { close: () => void }) {
   return <>
     <div className={s.choices}>
       {(["For beginners", "For tech professionals"] as const).map(audience => (
         <section key={audience}>
           <h2>{audience}</h2>
           <ul className={s.links}>{programs.filter(program => program.audience === audience).map(program => (
-            <li key={program.id}><Link href={program.href} onClick={close}>
-              <img src={programPhotos[program.id]} width="48" height="48" alt="" />
-              <span>{program.name}<small>{program.duration}</small></span>
-            </Link></li>
+            <li key={program.id}><Link href={program.href} onClick={close}>{program.name}</Link></li>
           ))}</ul>
         </section>
       ))}
     </div>
-    <Link className={s.panelFooter} href="/#programs" onClick={close}>Explore all programs <span aria-hidden="true">→</span></Link>
-    <div className={s.quizPrompt}><span>Not sure where to start?</span><button type="button" onClick={startQuiz}>Take the quiz <span aria-hidden="true">→</span></button></div>
+    <div className={s.guidance}>
+      <p>Not sure which program to choose?</p>
+      <a href={`mailto:${enquiriesEmail}?subject=Program%20guidance`} onClick={close}>Contact us for personalized guidance</a>
+    </div>
   </>;
 }
 
-function Dropdown({ menu, index, direction, pointer, close, startQuiz }: {
-  menu: Menu; index: number; direction: number; pointer: number; close: () => void; startQuiz: () => void;
+function Dropdown({ menu, index, direction, pointer, close }: {
+  menu: Menu; index: number; direction: number; pointer: number; close: () => void;
 }) {
   const reduced = useReducedMotion();
   const present = useIsPresent();
@@ -80,7 +73,7 @@ function Dropdown({ menu, index, direction, pointer, close, startQuiz }: {
       <div className={s.surface}>
         <motion.div key={menu.label} initial={{ opacity: reduced ? 1 : .65, x: reduced ? 0 : direction * 36 }}
           animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : .2, ease: "easeOut" }}>
-          {index === 0 ? <ProgramChoices close={close} startQuiz={startQuiz} /> : <ul className={menu.cards ? s.cards : s.resourceLinks}>
+          {index === 0 ? <ProgramChoices close={close} /> : <ul className={menu.cards ? s.cards : s.resourceLinks}>
             {menu.links?.map(link => <li key={link.href}>
               <Link href={link.href} onClick={close}>
                 {link.image && <img src={link.image} alt="" />}
@@ -97,7 +90,6 @@ function Dropdown({ menu, index, direction, pointer, close, startQuiz }: {
 function Navigation({ pathname }: { pathname: string }) {
   const isProgram = programs.some(program => program.href === pathname);
   const menus = isProgram ? siteMenus.slice(0, 1) : siteMenus;
-  const [quizOpen, setQuizOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
@@ -170,7 +162,7 @@ function Navigation({ pathname }: { pathname: string }) {
     return () => document.removeEventListener("keydown", escape);
   }, [open, mobileOpen]);
 
-  return (<>
+  return (
     <header ref={header} className={s.header} data-course={isProgram || undefined} data-blog={pathname === "/blog" || undefined}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus(); }}>
       <Link className="brand" href="/" aria-label="The Redwood School home" onClick={closeMenus}>
@@ -214,8 +206,7 @@ function Navigation({ pathname }: { pathname: string }) {
           </svg>}
         </button>)}
         <AnimatePresence>
-          {open !== null && <Dropdown index={open} menu={menus[open]} direction={direction} pointer={pointer} close={closeMenus}
-            startQuiz={() => { closeMenus(); setQuizOpen(true); }} />}
+          {open !== null && <Dropdown index={open} menu={menus[open]} direction={direction} pointer={pointer} close={closeMenus} />}
         </AnimatePresence>
         {!isProgram && <Link href="/blog" className={s.direct}
           aria-current={pathname === "/blog" ? "page" : undefined} onClick={closeMenus}
@@ -230,12 +221,6 @@ function Navigation({ pathname }: { pathname: string }) {
       </nav>}
       <Link href={isProgram ? "#admissions" : "/#admissions"} className={s.cta} onFocus={closeMenus} onClick={closeMenus}>Book a call</Link>
     </header>
-    {quizOpen && <ProgramQuiz onClose={() => {
-      setQuizOpen(false);
-      const toggle = mobileToggle.current;
-      (toggle?.getClientRects().length ? toggle : triggers.current[0])?.focus();
-    }} />}
-    </>
   );
 }
 

@@ -33,18 +33,16 @@
   position: absolute; z-index: 1; top: 100%; left: 0; width: max(100%,390px);
   padding-top: 16px;
 }
-.flyout[data-programs] { width: 500px; }
+.flyout[data-programs] { width: 340px; }
 @media (min-width:861px) {
   .flyout[data-compact] { left: auto; right: 0; width: 196px; padding-top: 6px; }
   .flyout[data-compact] .surface { padding: 5px; border-radius: 9px; }
 }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px 3px 0; }
-.choices h2 { margin: 3px 8px 8px; font-size: 13px; font-weight: 600; color: #575b52; }
-.choices .links a { gap: 9px; }
-.choices .links img { width: 48px; height: 48px; border-radius: 7px; }
-.quizPrompt { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px; margin-top: 6px; border-radius: 6px; background: #f3f2ed; font-size: 14px; }
-.quizPrompt button { padding: 7px 0; border: 0; background: transparent; color: #242922; font: inherit; font-weight: 600; cursor: pointer; }
-.quizPrompt button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.choices { display: grid; gap: 12px; padding-block: 7px; }
+.choices h2 { margin: 0 10px 3px; font-size: 12px; line-height: 1.4; font-weight: 550; color: #62655d; }
+.guidance { margin-top: 5px; padding: 12px 10px 5px; border-top: 1px solid #e5e5de; }
+.guidance p { margin: 0 0 3px; font-size: 13px; color: #575b52; }
+.surface .guidance a { display: inline-block; padding-block: 5px; font-size: 14px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; }
 .pointer {
   pointer-events: none; position: absolute; z-index: 1; top: 10px; width: 12px; height: 12px;
   margin-left: -6px; transform: rotate(45deg); border: solid #dcdcd5; border-width: 1px 0 0 1px; background: white;
@@ -56,18 +54,12 @@
 .surface ul { list-style: none; padding: 0; margin: 0; }
 .surface a { color: inherit; text-decoration: none; border-radius: 6px; font-size: 15px; font-weight: 550; }
 .header .surface a:focus-visible { outline-offset: -2px; }
-.links a { display: flex; align-items: center; gap: 13px; min-height: 42px; padding: 8px; }
-.links img { display: block; flex: none; width: 58px; height: 46px; object-fit: cover; border-radius: 4px; }
-.links small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: #5b5e55; }
+.links a { display: flex; align-items: center; min-height: 42px; padding: 8px 10px; line-height: 1.4; }
 .resourceLinks a { display: flex; align-items: center; padding: 9px 12px; line-height: 1.3; }
 .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
 .cards a { display: grid; gap: 9px; padding: 6px; }
 .cards img { width: 100%; aspect-ratio: 2.2; display: block; object-fit: cover; border-radius: 4px; background: #f6f5f0; }
 .cards img[src$=".svg"] { object-fit: contain; }
-.surface .panelFooter {
-  display: flex; align-items: center; justify-content: space-between; padding: 13px 9px 6px; margin-top: 5px;
-  font-size: 13px;
-}
 @media (hover:hover) {
   .tab:hover,.direct:hover,.toggle:hover,.surface a:hover { background-color: #f4f3ef; color: #161714; }
 }
@@ -88,7 +80,7 @@
   .tab,.direct { min-height: 44px; padding-inline: 11px; }
   .flyout { position: relative; order: 1; top: auto; width: 100%; padding-top: 4px; }
   .surface { padding: 6px 0 0; border: 0; border-radius: 0; box-shadow: none; }
-  .resourceLinks a { min-height: 44px; }
+  .resourceLinks a,.links a { min-height: 44px; }
   .flyout[data-programs] { width: 100%; }
   .pointer { display: none; }
   .header .cta { padding-inline: 13px; }
@@ -105,8 +97,6 @@
   .header[data-course] .flyout { position: absolute; top: calc(100% - 44px); left: 4%; right: 4%; width: min(500px,92%); padding: 7px; border-radius: 10px; background: white; box-shadow: 0 8px 25px #21251620; max-height: calc(100dvh - 110px); overflow-y: auto; }
 }
 @media (max-width:540px) {
-  .choices { grid-template-columns: 1fr; gap: 8px; }
-  .choices h2 { margin-bottom: 2px; }
   .header[data-course] { grid-template-columns: minmax(0,1fr) auto auto; gap: 0 4px; }
   .header[data-course] :global(.brand) { width: min(148px,100%); min-width: 0; }
   .courseLinks { gap: 17px; }
