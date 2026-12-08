@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { programs } from "@/lib/data/programs";
 import { CopyrightYear } from "./cookie-settings";
+import { FooterContact } from "./footer-contact";
 import s from "./closing.module.css";
 
 const groups = [
@@ -12,7 +13,8 @@ export function GlobalFooter() {
   return <footer className={s.footer}>
     <div className={s.footerTop}>
       <div><Link className={"brand " + s.brand} href="/" aria-label="The Redwood School home"><img src="/assets/redwood.svg" alt="" width="340" height="75" /></Link>
-        <p>Professional learning, designed around practical work and meaningful career development.</p></div>
+        <p>Professional learning, designed around practical work and meaningful career development.</p>
+        <FooterContact /></div>
       {groups.map(group => <nav key={group.title} aria-label={"Footer " + group.title}>
         <h2>{group.title}</h2>{group.items.map(([name, href]) => <a key={href} href={href}>{name}</a>)}
       </nav>)}

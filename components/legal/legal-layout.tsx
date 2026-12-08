@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { legalGroups, type LegalHeading } from "@/lib/data/legal";
+import { FooterContact } from "@/components/ui/footer-contact";
 import { LegalDrawer, LegalNavigationState, DocumentAnchor, TableOfContents } from "./legal-navigation";
 import s from "./legal.module.css";
 
@@ -50,6 +51,7 @@ export function LegalLayout({ headings, children }: {
         <nav aria-label="Legal footer">
           {legalGroups[0].entries.map(item => <a key={item.id} href={"#" + item.id}>{item.label}</a>)}
         </nav>
+        <FooterContact />
       </footer>
     </main>
     <TableOfContents headings={headings} />
