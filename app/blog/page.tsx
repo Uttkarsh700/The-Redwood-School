@@ -4,13 +4,14 @@ import Link from "next/link";
 import { AdmissionsPanel } from "@/components/ui/admissions-cta";
 import { articles, topics, type Article } from "@/lib/data/blog";
 import s from "./index.module.css";
-
-export const metadata = {
-  title: "Blog | The Redwood School",
-  description: "Practical guides to AI engineering, data, machine learning, and careers from The Redwood School.",
-};
+import { PageSchema } from "@/components/search-schema";
+import { blog, metadataFor } from "@/lib/seo";
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
+export async function generateMetadata({ searchParams }: { searchParams: Params }) {
+  const params = await searchParams;
+  return metadataFor(blog, { noindex: Boolean(params.q || params.topic) });
+}
 
 function catalogLink(topic?: string, query?: string) {
   const params = new URLSearchParams();
@@ -50,10 +51,11 @@ export default async function BlogPage({ searchParams }: { searchParams: Params 
 
   return (
     <main className={s.page}>
+      <PageSchema page={blog} />
       <div className={s.wrap}>
-        <Link className={s.strip} href="/blog/choose-your-data-and-ai-path">
+        {articles.some(article => article.slug === "choose-your-data-and-ai-path") && <Link className={s.strip} href="/blog/choose-your-data-and-ai-path">
           <span>Choosing between data and AI?</span> <strong>Find your path <span aria-hidden="true">→</span></strong>
-        </Link>
+        </Link>}
         <header className={s.masthead}>
           <h1>Blog<span aria-hidden="true">.</span></h1>
           <p>Field notes on building with data and AI, and finding your place in the work.</p>

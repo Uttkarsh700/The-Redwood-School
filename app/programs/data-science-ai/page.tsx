@@ -11,15 +11,11 @@ import { GuideLink } from "./guide-link";
 import s from "../data-analytics-ai/program.module.css";
 import v from "./science.module.css";
 
-export const metadata = {
-  title: program.name + " Program | The Redwood School",
-  description: "Develop practical skills in Python, statistics, machine learning, deep learning, and applied AI through Redwood’s seven-to-eight-month live online program.",
-  openGraph: {
-    title: program.name + " at The Redwood School",
-    description: "Start with programming and statistical foundations, build predictive models, and develop intelligent applications through live instruction and professional projects.",
-    type: "website",
-  },
-};
+import { PageSchema } from "@/components/search-schema";
+import { coursePage, metadataFor } from "@/lib/seo";
+
+const page = coursePage(program);
+export const metadata = metadataFor(page);
 
 const fee = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(program.tuition);
 const certificate = "/assets/programs/science-completion-preview.svg";
@@ -41,6 +37,8 @@ function Photo({ src, alt, sizes }: { src: string; alt: string; sizes: string })
 
 export default function DataScienceProgram() {
   return <main className={s.page}>
+    <PageSchema page={page} program={program} />
+
     <div className={s.shell}>
       <section id="program-intro" className={`${s.hero} ${v.hero}`} aria-labelledby="science-title">
         <div className={s.heroPhoto}><Image src="/assets/experience/code-review.jpg" alt="Two developers studying code together at a workstation in natural light" fill sizes="(max-width: 670px) 93vw, (max-width: 1200px) 40vw, 445px" preload /></div>
@@ -110,7 +108,7 @@ export default function DataScienceProgram() {
         </ol></div>
       </section>
       <section className={s.companies}><h2>Learn alongside professionals from companies around the world.</h2>
-        <ul>{employers.map(name => <li key={name}><img src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul>
+        <ul>{employers.map(name => <li key={name}><img loading="lazy" decoding="async" src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul>
       </section>
 
       <section id="curriculum" className={s.curriculum}>
@@ -125,11 +123,11 @@ export default function DataScienceProgram() {
 
       <section id="support" className={s.support}><header className={s.center}><h2>Technical learning, with people you can <mark>turn to.</mark></h2><p>Bring your notebook, the result you expected, and the one you got. An instructor can help you decide what to investigate next.</p></header>
         <article className={s.supportCard}><h3>Understand the reasoning behind the code.</h3><p>Work through the mathematics in a live demonstration. Follow a prediction back to its inputs and ask why one variable carries so much weight.</p><Link className={s.outline} href="/#experience">Explore the learning experience ↗</Link>
-          <div className={s.reviewVisual}><img src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Notebook review</span><strong>“When was this feature recorded?”</strong><small>Check whether it was available before the outcome.</small></div></div></article>
+          <div className={s.reviewVisual}><img loading="lazy" decoding="async" src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Notebook review</span><strong>“When was this feature recorded?”</strong><small>Check whether it was available before the outcome.</small></div></div></article>
         <article className={s.supportCard}><h3>Experiment. Make mistakes. Improve your models.</h3><p>Keep a simple baseline. Change one thing, rerun the experiment, and compare the errors on the same held-out examples.</p><a className={s.outline} href="#projects">See what you’ll build ↑</a>
           <div className={s.pipeline}><span><small>Fit</small>Train a baseline</span><b aria-hidden="true">→</b><span><small>Test</small>Inspect errors</span><b aria-hidden="true">→</b><span><small>Refine</small>Try a change</span></div></article>
         <article id="career-support" className={s.supportCard}><h3>Walk into an interview with work you can explain.</h3><p>Practice describing the model you chose, the tradeoffs you made, and the evidence you would want before putting it into use.</p>
-          <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize your notebooks and experiments into a readable GitHub portfolio.</li><li>Connect resume and LinkedIn entries to specific technical decisions.</li><li>Rehearse project walkthroughs and technical interview questions.</li><li>Discuss suitable roles and build a job-search plan with your advisor.</li></ul></details><img src="/assets/programs/doodle-strolling.webp" className={s.drawing} alt="" /></article>
+          <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize your notebooks and experiments into a readable GitHub portfolio.</li><li>Connect resume and LinkedIn entries to specific technical decisions.</li><li>Rehearse project walkthroughs and technical interview questions.</li><li>Discuss suitable roles and build a job-search plan with your advisor.</li></ul></details><img loading="lazy" decoding="async" src="/assets/programs/doodle-strolling.webp" className={s.drawing} alt="" /></article>
       </section>
 
       <section id="certificate" className={s.certificate}><header className={s.center}><h2>Your certificate of completion.</h2><p>Complete the required learning activities and project assessments, then share your certificate alongside your technical portfolio.</p></header>

@@ -12,15 +12,11 @@ import { faqs, modules, projects, roles } from "./content";
 import s from "../data-analytics-ai/program.module.css";
 import v from "./engineering.module.css";
 
-export const metadata = {
-  title: program.name + " Program | The Redwood School",
-  description: "Build intelligent applications with LLMs, RAG, AI agents, APIs, evaluation, and modern software engineering through Redwood’s six-month live online Applied AI Engineering program.",
-  openGraph: {
-    title: program.name + " at The Redwood School",
-    description: "Develop practical engineering skills in language models, knowledge retrieval, agent workflows, evaluation, and application development.",
-    type: "website",
-  },
-};
+import { PageSchema } from "@/components/search-schema";
+import { coursePage, metadataFor } from "@/lib/seo";
+
+const page = coursePage(program);
+export const metadata = metadataFor(page);
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const certificate = "/assets/programs/engineering-completion-preview.svg";
@@ -86,7 +82,9 @@ function Curriculum() {
 }
 
 export default function AppliedEngineeringPage() {
-  return <main className={s.page}><div className={s.shell}>
+  return <main className={s.page}>
+    <PageSchema page={page} program={program} />
+    <div className={s.shell}>
     <section id="program-intro" className={`${s.hero} ${v.hero}`} aria-labelledby="engineering-title">
       <div className={s.heroPhoto}><Image src="/assets/programs/applied-engineering-studio.webp" alt="An engineer reviewing application code at a workstation in daylight" fill sizes="(max-width:670px) 93vw, (max-width:1200px) 41vw, 465px" preload /></div>
       <div className={s.heroText}><div className={s.tags}><span>For tech professionals</span><span>Live online</span><span>Project-based engineering</span></div>
@@ -109,14 +107,14 @@ export default function AppliedEngineeringPage() {
     <section className={s.timeline}><div className={s.widePhoto}><Image src="/assets/story/review.webp" alt="Two colleagues reviewing technical work together on a large screen" fill sizes="(max-width:1200px) 92vw,1080px" /></div><div><h2>From a working prototype to a system you can hand over.</h2><ol>
       <li><strong>Understand the system</strong>Define the users, information sources, tools, and limits of the application.</li><li><strong>Build and test</strong>Connect one path end to end. Test the happy path and the cases where it should decline.</li><li><strong>Prepare it for real use</strong>Package the service, document dependencies, and explain how to diagnose a failed request.</li>
     </ol></div></section>
-    <section className={s.companies}><h2>Learn alongside professionals from companies around the world.</h2><ul>{employers.map(name => <li key={name}><img src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul></section>
+    <section className={s.companies}><h2>Learn alongside professionals from companies around the world.</h2><ul>{employers.map(name => <li key={name}><img loading="lazy" decoding="async" src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul></section>
     <Curriculum />
     <section id="support" className={s.support}><header className={s.center}><h2>Build with people who can <mark>review your work.</mark></h2><p>Bring a design decision, an unexpected trace, or a failing test. Use live instruction and project feedback to decide what to change.</p></header>
       <article className={s.supportCard}><h3>Understand the decisions behind the architecture.</h3><p>Discuss when a search index helps, when a conventional function is enough, and where a person should make the final decision.</p><Link className={s.outline} href="/#experience">Explore the learning experience ↗</Link>
-        <div className={s.reviewVisual}><img src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Architecture review</span><strong>“What evidence did the model actually receive?”</strong><small>Inspect the retrieved passage before editing the prompt.</small></div></div></article>
+        <div className={s.reviewVisual}><img loading="lazy" decoding="async" src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Architecture review</span><strong>“What evidence did the model actually receive?”</strong><small>Inspect the retrieved passage before editing the prompt.</small></div></div></article>
       <article className={s.supportCard}><h3>Build, evaluate, and improve.</h3><p>Keep a set of reference questions. Compare two retrieval strategies on those same cases, then show where the change helped and where it introduced a regression.</p><a className={s.outline} href="#projects">See what you’ll build ↑</a>
         <div className={s.pipeline}><span><small>Build</small>Baseline</span><b aria-hidden="true">→</b><span><small>Evaluate</small>Test cases</span><b aria-hidden="true">→</b><span><small>Refine</small>Compare</span></div></article>
-      <article id="career-support" className={s.supportCard}><h3>Explain the systems you’ve built.</h3><p>Use your repository, architecture diagram, and evaluation results to walk an interviewer through a technical decision you made.</p><details className={s.inlineDetails}><summary>Explore engineering career support</summary><ul><li>Shape an engineering portfolio and document the GitHub handoff.</li><li>Connect resume and LinkedIn entries to work you can demonstrate.</li><li>Practice technical interviews and AI system design discussions.</li><li>Plan applications around your experience and the requirements of each role.</li></ul></details><img className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
+      <article id="career-support" className={s.supportCard}><h3>Explain the systems you’ve built.</h3><p>Use your repository, architecture diagram, and evaluation results to walk an interviewer through a technical decision you made.</p><details className={s.inlineDetails}><summary>Explore engineering career support</summary><ul><li>Shape an engineering portfolio and document the GitHub handoff.</li><li>Connect resume and LinkedIn entries to work you can demonstrate.</li><li>Practice technical interviews and AI system design discussions.</li><li>Plan applications around your experience and the requirements of each role.</li></ul></details><img loading="lazy" decoding="async" className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
     </section>
     <section className={s.certificate} id="certificate"><header className={s.center}><h2>Your certificate of completion.</h2><p>Earn your Certificate of Completion by meeting the program’s learning and project-assessment requirements.</p></header><figure>
       <a href={certificate}><Image src={certificate} alt="Sample Redwood Certificate of Completion for Applied AI Engineering" width={1448} height={1086} unoptimized /></a>

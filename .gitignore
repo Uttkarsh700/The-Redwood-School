@@ -3,3 +3,6 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .redwood-data/
+.env
+.env.*
+!.env.example

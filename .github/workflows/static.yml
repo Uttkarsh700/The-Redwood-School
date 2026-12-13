@@ -1,5 +1,5 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+# The application runs on Vercel. Pages serves only the public forwarding page.
+name: Check production SEO and update Pages forwarding
 
 on:
   # Runs on pushes targeting the default branch
@@ -31,13 +31,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run seo:check
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Generate public forwarding page
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/redwood-pages"
+          cat > "$RUNNER_TEMP/redwood-pages/index.html" <<'HTML'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Redwood School</title>
+          <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://www.theredwoodschool.com/">
+          <meta http-equiv="refresh" content="0;url=https://www.theredwoodschool.com/"></head>
+          <body><a href="https://www.theredwoodschool.com/">Visit The Redwood School</a></body></html>
+          HTML
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: ${{ runner.temp }}/redwood-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

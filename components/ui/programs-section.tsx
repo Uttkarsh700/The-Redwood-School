@@ -41,7 +41,7 @@ export function ProgramsSection() {
       <div className={styles.list}>
         {programs.filter(p => filter === "All programs" || p.audience === filter).map(p => (
           <div key={p.id} id={"program-" + p.id} className={styles.entry}>
-            <Link href={p.href} className={styles.row} aria-label={p.name + ", see details"}>
+            <Link href={p.href} className={styles.row}>
               <span className={styles.index}>{p.id}</span>
               <span className={styles.content}>
                 <span className={styles.name}>{p.name}</span>

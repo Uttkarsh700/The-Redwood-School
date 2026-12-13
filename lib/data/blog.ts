@@ -9,6 +9,9 @@ export const topics = [
 
 type Topic = typeof topics[number]["id"];
 export type Article = {
+  status?: "published" | "draft";
+  author?: string; publishedAt?: string; updatedAt?: string;
+  searchDescription?: string;
   slug: string; topic: Topic; category: string; title: string; description: string;
   cover: string; alt: string; introduction: string; sections: string[][];
 };
@@ -19,9 +22,10 @@ const perspective: Article[] = guides.map(guide => ({
   cover: "/assets/perspective/" + guide.image + ".webp",
 }));
 
-export const articles: Article[] = [
+const catalog: Article[] = [
   {
     slug: "test-what-your-assistant-retrieves", topic: "ai-engineering", category: "Retrieval",
+    searchDescription: "Test a document assistant’s search results with ten handbook questions. Build an answer key, inspect the retrieved passages and compare changes against the same evidence.",
     title: "Did your assistant find the right page?",
     description: "A small retrieval test for a handbook assistant.",
     cover: "/assets/blog/retrieval.webp", alt: "A violet index card lifted from a file of translucent cards",
@@ -35,6 +39,7 @@ export const articles: Article[] = [
   ...perspective,
   {
     slug: "teach-an-assistant-when-to-ask", topic: "ai-engineering", category: "Evaluation",
+    searchDescription: "Evaluate how an AI assistant handles missing information. Compare paired questions, specify a useful follow-up and score the answer after the user clarifies.",
     title: "When should an AI assistant ask a follow-up?",
     description: "Test what happens when a question is missing one decisive detail.",
     cover: "/assets/blog/evaluation.webp", alt: "A red inspection lens over a grid of small tiles",
@@ -47,6 +52,7 @@ export const articles: Article[] = [
   },
   {
     slug: "time-a-request-end-to-end", topic: "ai-engineering", category: "Systems",
+    searchDescription: "Trace a slow AI response from retrieval to the final token. Measure each stage, compare similar requests and check whether faster answers still use the right evidence.",
     title: "Where did those three seconds go?",
     description: "Follow a slow response through an AI application.",
     cover: "/assets/experience/workstation-still.jpg", alt: "Code on a laptop in a dim workspace",
@@ -59,6 +65,7 @@ export const articles: Article[] = [
   },
   {
     slug: "test-a-forecast-on-the-future", topic: "data-and-ml", category: "Machine learning",
+    searchDescription: "Test a demand forecast on a week it hasn’t seen. Choose a time-based split, build a seasonal baseline and examine the largest errors before comparing models.",
     title: "Give your forecast a week it hasn’t seen",
     description: "Build a time-based test that mirrors the decision you want to make.",
     cover: "/assets/blog/holdout.webp", alt: "Jade tiles arranged in a sequence with the final amber tiles set apart",
@@ -71,6 +78,7 @@ export const articles: Article[] = [
   },
   {
     slug: "why-a-join-doubled-your-total", topic: "data-and-ml", category: "SQL",
+    searchDescription: "Investigate an inflated sales total after a SQL join. Trace one order through the tables, check the grain of the data and verify the corrected dashboard figure.",
     title: "The join worked. Why did revenue double?",
     description: "Trace a dashboard discrepancy back to one order.",
     cover: "/assets/story/analysis.webp", alt: "An analyst checking figures on a printed chart",
@@ -83,6 +91,7 @@ export const articles: Article[] = [
   },
   {
     slug: "choose-a-denominator", topic: "data-and-ml", category: "Analytics",
+    searchDescription: "Compare return counts and return rates before ranking products. Choose a denominator that matches the business question and explain what changes in the chart.",
     title: "The most returned product depends on the question",
     description: "Choose between a count and a rate before building the chart.",
     cover: "/assets/story/notebook.jpg", alt: "A project team sketching ideas beside a laptop",
@@ -95,6 +104,7 @@ export const articles: Article[] = [
   },
   {
     slug: "walk-someone-through-a-project", topic: "careers", category: "Interviews",
+    searchDescription: "Prepare a five-minute portfolio walkthrough for a technical interview. Explain the decision, the evidence behind it and what you would investigate next.",
     title: "Walk someone through a project in five minutes",
     description: "A rehearsal for talking through a technical decision.",
     cover: "/assets/experience/code-review.jpg", alt: "Two developers reviewing a project together",
@@ -107,6 +117,7 @@ export const articles: Article[] = [
   },
   {
     slug: "choose-your-data-and-ai-path", topic: "inside-redwood", category: "Program guide",
+    searchDescription: "Compare data analytics, data science and AI engineering through one set of sales records. See how each role uses the same data to answer a different question.",
     title: "Which Data & AI path fits the work you want to do?",
     description: "One set of sales records, three very different projects.",
     cover: "/assets/story/planning.webp", alt: "A woman organizing project ideas on a glass wall",
@@ -119,6 +130,7 @@ export const articles: Article[] = [
   },
   {
     slug: "bring-a-question-to-office-hours", topic: "inside-redwood", category: "Learning practice",
+    searchDescription: "Prepare for a code review or office hour with a small reproducible example. Bring the expected behavior, one hypothesis and a way to test the eventual fix.",
     title: "What to bring to a code review",
     description: "Give your reviewer a small example they can reason through with you.",
     cover: "/assets/story/review.webp", alt: "Two people discussing code displayed on a monitor",
@@ -131,6 +143,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ship-a-notebook-someone-can-run", topic: "inside-redwood", category: "Project practice",
+    searchDescription: "Prepare a data notebook for handoff. Restart from a clean session, include a shareable input and ask a teammate to reproduce your results from the instructions.",
     title: "Hand off a notebook someone else can run",
     description: "A practical finishing pass for a portfolio project.",
     cover: "/assets/story/prototype.webp", alt: "Developers working side by side at a shared desk",
@@ -142,3 +155,6 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+export const articles = catalog.filter(article => article.status !== "draft");
+export const featuredArticles = articles.filter(article => guides.some(guide => guide.slug === article.slug));

@@ -10,6 +10,7 @@ const legalAliases = {
 };
 
 export default {
+  htmlLimitedBots: /.*/,
   async redirects() {
     return Object.entries(legalAliases).flatMap(([id, aliases]) =>
       ["/" + id, ...aliases].map(source => ({

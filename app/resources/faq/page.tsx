@@ -3,10 +3,10 @@ import { FAQAccordion } from "@/components/ui/faq-section";
 import faqs from "@/lib/data/faqs.json";
 import s from "./page.module.css";
 
-export const metadata = {
-  title: "Frequently Asked Questions | The Redwood School",
-  description: "Find answers about programs, live classes, career support, tuition, admissions, and technical requirements.",
-};
+import { PageSchema } from "@/components/search-schema";
+import { faq, metadataFor } from "@/lib/seo";
+
+export const metadata = metadataFor(faq);
 
 const topics = [
   ["General", "About the school"],
@@ -18,6 +18,7 @@ const topics = [
 
 export default function FAQPage() {
   return <main>
+    <PageSchema page={faq} questions={faqs} />
     <div className={s.backdrop}>
       <div className={s.content}>
         <header className={s.intro}>

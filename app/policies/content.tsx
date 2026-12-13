@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { legalDetails as details, type DocumentId } from "@/lib/data/legal";
 import { CookieSettings } from "@/components/ui/cookie-settings";
+import { measurementId } from "@/lib/analytics-consent";
 import s from "@/components/legal/legal.module.css";
 
 type ContactField = "entity" | "privacyEmail" | "supportEmail" | "legalEmail" | "billingEmail" | "careerEmail" | "contact" | "address";
@@ -472,7 +473,7 @@ export const policies: Record<DocumentId, Policy> = {
         <p>Required technologies cannot be disabled through this interface when needed to provide the requested service.</p>
       </> },
       { title: "Preference management", body: <>
-        <p>This website currently uses no optional advertising or analytics cookies. If you open an external booking service, its own cookie preferences apply there.</p>
+        <p>{measurementId ? "You can allow or decline optional Google Analytics cookies in Manage Cookie Preferences." : "This website currently uses no optional advertising or analytics cookies."} If you open an external booking service, its own cookie preferences apply there.</p>
         <p>Read the <a href="#privacy-policy">Privacy Policy</a> and <a href="#cookie-policy">Cookie Policy</a>.</p>
       </> },
     ],

@@ -9,15 +9,11 @@ import { PaymentLink } from "./payment-link";
 import { RelatedPrograms } from "../related-programs";
 import s from "./program.module.css";
 
-export const metadata = {
-  title: "Data Analytics & AI Program | The Redwood School",
-  description: "Learn Excel, SQL, Python, data visualization, and applied AI through Redwood’s four-month, live online Data Analytics & AI program. Build practical projects and develop professional analytical skills.",
-  openGraph: {
-    title: "Data Analytics & AI at The Redwood School",
-    description: "Develop practical analytical skills through live instruction, hands-on projects, AI-assisted learning, and professional career preparation.",
-    type: "website",
-  },
-};
+import { PageSchema } from "@/components/search-schema";
+import { coursePage, metadataFor } from "@/lib/seo";
+
+const page = coursePage(program);
+export const metadata = metadataFor(page);
 
 const fee = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(program.tuition);
 const certificate = "/assets/programs/analytics-completion-preview.svg";
@@ -27,7 +23,10 @@ const reading = [
   { slug: "why-a-join-doubled-your-total", category: "Data analytics", title: "The SQL join worked. Why did revenue double?" },
   { slug: "roadmap-to-a-career-in-data", category: "Career development", title: "Your roadmap to a career in data analytics" },
   { slug: "walk-someone-through-a-project", category: "Portfolio & interviews", title: "How to explain a data project in five minutes" },
-].map(teaser => ({ ...articles.find(article => article.slug === teaser.slug)!, ...teaser }));
+].flatMap(teaser => {
+  const article = articles.find(item => item.slug === teaser.slug);
+  return article ? [{ ...article, ...teaser }] : [];
+});
 const sources = [
   ["Excel", "Formulas & pivot tables", "https://support.microsoft.com/en-us/excel"],
   ["PostgreSQL", "Queries & joins", "https://www.postgresql.org/docs/current/tutorial.html"],
@@ -40,6 +39,8 @@ function Photo({ src, alt, sizes }: { src: string; alt: string; sizes: string })
 
 export default function DataAnalyticsProgram() {
   return <main className={s.page}>
+    <PageSchema page={page} program={program} />
+
     <div className={s.shell}>
       <section className={s.hero} id="program-intro" aria-labelledby="program-title">
         <div className={s.heroPhoto}><Image src="/assets/perspective/data-career.webp" alt="A professional working on a laptop beside a sunlit office window" fill sizes="(max-width: 670px) 94vw, (max-width: 1200px) 35vw, 425px" preload /></div>
@@ -94,7 +95,7 @@ export default function DataAnalyticsProgram() {
         <div><h2>From your first dataset to a complete professional case study.</h2><ol><li><strong>Understand the problem</strong>Identify the decision, the records you need, and what a useful answer would look like.</li><li><strong>Build the evidence</strong>Prepare the data, validate your results, and refine the analysis through feedback.</li><li><strong>Present your findings</strong>Show what changed, explain your choices, and recommend a next step.</li></ol></div>
       </section>
       <section className={s.companies}><h2>Learn alongside professionals from companies around the world.</h2>
-        <ul>{employers.map(name => <li key={name}><img src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul>
+        <ul>{employers.map(name => <li key={name}><img loading="lazy" decoding="async" src={"/assets/companies/" + name.toLowerCase() + ".svg"} width="25" height="25" alt="" />{name}</li>)}</ul>
       </section>
 
       <section className={s.curriculum} id="curriculum" aria-labelledby="curriculum-heading">
@@ -110,13 +111,13 @@ export default function DataAnalyticsProgram() {
         <p>Bring the workbook that won’t balance or the chart you’re struggling to explain. Work through it in a live session, get feedback, and use the next draft in your portfolio.</p></header>
         <article className={s.supportCard}><h3>Learn live. Get feedback on your work.</h3><p>Follow a technical demonstration and ask why a calculation works. When your result differs, show an instructor the first row where it changes and work out what to check next.</p>
           <Link className={s.outline} href="/#experience">See how learning works ↗</Link>
-          <div className={s.reviewVisual}><img src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Review note</span><strong>“Which row should appear just once?”</strong><small>Check the order key before the next join.</small></div></div>
+          <div className={s.reviewVisual}><img loading="lazy" decoding="async" src="/assets/programs/doodle-sitting.webp" alt="" /><div><span>Review note</span><strong>“Which row should appear just once?”</strong><small>Check the order key before the next join.</small></div></div>
         </article>
         <article className={s.supportCard}><h3>Use what you learn on meaningful problems.</h3><p>Reconcile a total in Excel, recreate it in SQL, and rerun it in a notebook. Ask AI to suggest a different query, then check whether it returns the same orders.</p><a className={s.outline} href="#project">Explore the projects ↑</a>
           <div className={s.pipeline}><span><small>Prepare the data</small>orders.xlsx</span><b aria-hidden="true">→</b><span><small>Investigate</small>revenue.sql</span><b aria-hidden="true">→</b><span><small>Share findings</small>review.ipynb</span></div>
         </article>
         <article id="career-support" className={s.supportCard}><h3>Prepare for the next step in your career.</h3><p>Turn your projects into case studies, strengthen your resume, and practice explaining technical choices in interviews. Make your LinkedIn and GitHub profiles point to work a reviewer can explore.</p>
-          <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize portfolio projects into documented case studies.</li><li>Write resume entries that connect skills with project results.</li><li>Present your work clearly on LinkedIn and GitHub.</li><li>Practice technical questions and project walkthroughs.</li><li>Read job descriptions and plan applications for suitable roles.</li></ul></details><img className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
+          <details className={s.inlineDetails}><summary>Explore career support</summary><ul><li>Organize portfolio projects into documented case studies.</li><li>Write resume entries that connect skills with project results.</li><li>Present your work clearly on LinkedIn and GitHub.</li><li>Practice technical questions and project walkthroughs.</li><li>Read job descriptions and plan applications for suitable roles.</li></ul></details><img loading="lazy" decoding="async" className={s.drawing} src="/assets/programs/doodle-strolling.webp" alt="" /></article>
       </section>
 
       <section className={s.certificate} id="certificate"><header className={s.center}><h2>Your certificate of completion.</h2><p>After you meet the completion requirements, add your certificate to LinkedIn and link it to a case study that shows your work.</p></header>

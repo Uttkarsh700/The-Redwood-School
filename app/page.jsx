@@ -10,6 +10,10 @@ import { AdmissionsCTA } from "@/components/ui/admissions-cta";
 import { ResourceCards } from "@/components/ui/resource-cards";
 import { FAQSection } from "@/components/ui/faq-section";
 import styles from "./hero.module.css";
+import { PageSchema } from "@/components/search-schema";
+import { home, metadataFor } from "@/lib/seo";
+
+export const metadata = metadataFor(home);
 
 const trend = "M1 54 L8 52 13 50 17 51 22 49 28 49 33 47 38 47 43 44 49 44 54 42 59 41 64 38 69 36 74 36 79 32 83 31 89 27 94 26 99 22 104 21 109 18 114 18 118 19 123 15 128 10 133 8 138 3 143 1";
 const bits = "00101101   001   10010110   01100101";
@@ -51,6 +55,8 @@ function Hero() {
 export default function HomePage() {
   return (
     <main>
+      <link rel="preload" as="image" href="/assets/rings.webp" fetchPriority="high" />
+      <PageSchema page={home} />
       <div className={styles.heroFrame}><Hero /></div>
       <AnalyticsBento />
       <ProgramsSection />
@@ -58,7 +64,7 @@ export default function HomePage() {
       <ProjectShowcase />
       <GlobalNetwork />
       <OurStory />
-      <AdmissionsCTA />
+      <AdmissionsCTA homepage />
       <ResourceCards />
       <FAQSection />
     </main>

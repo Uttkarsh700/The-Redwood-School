@@ -190,7 +190,7 @@ function LineChart({ demand = false, tip }: { demand?: boolean; tip: TipRef }) {
         {series.map(s => <circle key={s.label} cx={x(hover)} cy={y(s.values[hover])} r="5" fill={s.colors[1]} stroke="#131315" strokeWidth="2"/>)}
       </g>}
       {years.map((year,i) => <g key={year} onPointerEnter={()=>setHover(i)} onPointerLeave={()=>setHover(null)} onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}><text x={x(i)} y="133" textAnchor="middle">{year}</text>
-        <rect x={i ? (x(i-1)+x(i))/2 : 0} y="0" height="140"
+        <rect role="img" x={i ? (x(i-1)+x(i))/2 : 0} y="0" height="140"
           width={(i===years.length-1 ? width : (x(i)+x(i+1))/2) - (i ? (x(i-1)+x(i))/2 : 0)} fill="transparent"
           {...inspect(tip,{title: String(year)+(demand && i ? " projection" : ""),rows:series.map(s=>({label:s.label,value:format(s.values[i]),color:s.colors[1]}))})}/>
       </g>)}
@@ -229,7 +229,7 @@ function Opportunities({ tip, market, currency }: { tip: TipRef; market: Market;
         {label:"Hiring employers",value:market.snapshot ? fmt(path.employers) : "—"},
         {label:currency+" annual base",value:path.range ? compactRange(path.range) : "Undisclosed"},
       ]});
-      return <button type="button" key={path.name} {...hover} aria-pressed={filter===path.name}
+      return <button type="button" key={path.name} {...hover} aria-label={undefined} aria-description={hover["aria-label"]} aria-pressed={filter===path.name}
         className={css.pathTile} style={{gridArea:path.area,background:path.color,color:path.ink,"--tile-bg":path.color} as React.CSSProperties}
         onClick={()=>setFilter(filter===path.name ? "" : path.name)}>
         <span className={css.packLabel}><TileIcon/>{path.short}</span>
@@ -241,7 +241,7 @@ function Opportunities({ tip, market, currency }: { tip: TipRef; market: Market;
         const o=occupations.find(item=>item.name===r.name)!;
         const g=categories[o.group], share=(100*r.v/total(metric.key)).toFixed(1)+"%";
         const compact=r.w<95 || r.h<59;
-        return <div key={r.name} className={css.tile} style={{left:r.x+2,top:r.y+2,width:r.w-4,height:r.h-4,
+        return <div key={r.name} role="img" className={css.tile} style={{left:r.x+2,top:r.y+2,width:r.w-4,height:r.h-4,
           background:g.color,color:g.ink,"--tile-bg":g.color} as React.CSSProperties}
           {...inspect(tip,{title:o.name,rows:[{label:metric.label,value:pay ? money(r.v) : fmt(r.v),color:g.color},pay ? {label:"Projected job growth",value:percent(o.growth)} : {label:"Share of shown occupations",value:share}]})}>
           <span className={css.tileLabel}>{!compact && <TileIcon/>}{compact ? o.code : o.short}</span>
@@ -295,7 +295,7 @@ function Outlook({tip,market,currency,changeCurrency}:{tip:TipRef;market:Market;
           onFocus={()=>setActive(i)} onBlur={()=>setActive(null)}>
           {active === i && <line x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="#3bf08c" strokeDasharray="2 3"/>}
           <circle cx={p.x} cy={p.y} r={active===i ? 5 : 2.5} fill="#3bf08c"/>
-          <path d={`M${cx} ${cy} L${left.x} ${left.y} A130 130 0 0 1 ${right.x} ${right.y} Z`} fill="transparent"
+          <path role="img" d={`M${cx} ${cy} L${left.x} ${left.y} A130 130 0 0 1 ${right.x} ${right.y} Z`} fill="transparent"
             {...inspect(tip,{title:o.name,rows:[{label:salary?"Median annual wage":"Projected growth",value:salary?money(o.salary):percent(o.growth)}]})}/>
         </g>;
       })}

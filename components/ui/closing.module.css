@@ -20,6 +20,25 @@
 .pitch ul { display:grid; gap:12px; padding:0; margin-top:clamp(24px,3.4vw,52px); list-style:none; font-size:14px; line-height:1.4; color:#eeeae3; }
 .pitch li { display:flex; align-items:baseline; gap:12px; }
 .pitch li::before { content:""; width:6px; height:6px; flex:none; border-radius:1px; background:#ffa494; align-self:start; margin-top:.48em; }
+.homePitch {
+  position:relative; isolation:isolate; display:grid; grid-template-rows:auto 1fr auto;
+  gap:clamp(28px,3.3vw,56px); padding:clamp(28px,4.2vw,68px);
+  background:#191919; color:#fafafa;
+}
+.homeArtwork { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+/* Frame the architectural detail along the right and lower edges of the supplied print. */
+.homeArtwork img {
+  position:absolute; left:-2%; top:-4%; width:104%; height:126%; max-width:none; opacity:.7;
+  mask-image:linear-gradient(to left,#000 6%,transparent 17%),linear-gradient(to bottom,transparent 58%,#000 64%);
+}
+.homeEyebrow { color:#d7d7d7; font-size:clamp(10px,.8vw,12px); line-height:1.5; font-weight:550; letter-spacing:.17em; }
+.homeMessage { align-self:start; }
+.homeMessage h2 {
+  max-width:10ch; font-size:clamp(42px,4.8vw,76px); font-weight:520;
+  line-height:1; letter-spacing:-.058em; text-wrap:balance;
+}
+.homeMessage p { max-width:37ch; margin-top:clamp(18px,1.8vw,28px); color:#d3d3d3; font-size:clamp(16px,1.28vw,20px); line-height:1.55; }
+.homeStatement { border-top:1px solid rgb(255 255 255 / 27%); padding-top:17px; color:#e5e5e5; font-size:clamp(14px,1.1vw,17px); line-height:1.45; }
 .form,.confirmation { display:grid; align-content:center; gap:16px; min-width:0; background:#fffefa; padding:clamp(24px,3.5vw,56px); color:#202220; }
 .plate .form h3,.plate .confirmation h3 { font-weight:550; font-size:clamp(26px,2.3vw,37px); letter-spacing:-.046em; line-height:1.1; }
 .formHead { margin-bottom:4px; }
@@ -122,12 +141,12 @@
 .cookieDialog h2 { font-size:25px; letter-spacing:-.04em; }
 .cookieDialog p { margin:12px 0 20px; font-size:15px; line-height:1.5; }
 .legal .cookieDialog button { padding:10px 20px; background:#191b19; color:white; font-size:15px; }
-@keyframes settle { from { transform:translateY(12px); opacity:.5; } to { transform:none; opacity:1; } }
+@keyframes settle { from { transform:translateY(12px); opacity:var(--entry-opacity,.5); } to { transform:none; opacity:1; } }
 @media(prefers-reduced-motion:no-preference) {
   .card:is(:hover,:focus-visible) .photo img { transform:scale(1.045); }
   .accordion[open] .answer { animation:settle .22s ease-out; }
   @supports (animation-timeline:view()) {
-    .sectionHead { animation:settle linear both; animation-timeline:view(); animation-range:entry 0% entry 55%; }
+    .sectionHead { --entry-opacity:.8; animation:settle linear both; animation-timeline:view(); animation-range:entry 0% entry 55%; }
   }
 }
 @media(prefers-reduced-motion:reduce) { .photo img,.accordion summary span::after { transition:none; } }
@@ -140,6 +159,8 @@
   .plate,.cards { grid-template-columns:1fr; }
   .wash { padding-inline:4.5%; }
   .pitch { padding:32px 24px; }
+  .homePitch { min-height:358px; padding:32px 24px; gap:24px; }
+  .homeMessage h2 { max-width:12ch; }
   .pitch ul { gap:8px; }
   .form,.confirmation { padding:28px 20px; }
   .sectionHead { display:grid; gap:8px; } .sectionHead .textLink { justify-self:start; }
@@ -148,3 +169,5 @@
   .footerTop { grid-template-columns:1fr 1fr; } .legal { margin-top:27px; }
   .form :is(input:not([type=checkbox]),select) { font-size:16px; }
 }
+@media(max-width:440px) { .homePitch { min-height:383px; } }
+@media(max-width:360px) { .homePitch { min-height:420px; } }

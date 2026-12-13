@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   const requestGuide = data.requestGuide === true;
   if (requestGuide) identity.push("program-guide");
   const key = createHash("sha256").update(JSON.stringify(identity)).digest("hex");
-  const file = resolve(process.env.REDWOOD_ADMISSIONS_DB || ".redwood-data/admissions.sqlite");
+  const file = resolve(/* turbopackIgnore: true */ process.env.REDWOOD_ADMISSIONS_DB || ".redwood-data/admissions.sqlite");
   try {
     await mkdir(dirname(file), { recursive: true, mode: 0o700 });
     const db = new DatabaseSync(file);

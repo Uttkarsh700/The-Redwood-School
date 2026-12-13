@@ -43,7 +43,7 @@
   padding: .9cqw .5cqw;
   border: 0;
   background: transparent;
-  color: #777;
+  color: #676765;
   cursor: pointer;
 }
 .periods button[aria-pressed="true"], .periods button:hover { color: #111; }
@@ -71,7 +71,7 @@
   text-transform: uppercase;
 }
 .body dl div { display: flex; gap: .65em; }
-.body dl div:first-child { color: #777; }
+.body dl div:first-child { color: #676765; }
 .body dd { margin: 0; }
 .body footer { margin-top: 1.25cqw; font: 400 clamp(8px, 2cqw, 10px)/1.2 var(--font-geist-sans); color: #696967; }
 .body a { color: inherit; text-underline-offset: 2px; }

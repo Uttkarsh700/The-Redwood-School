@@ -1,6 +1,7 @@
 export const guides = [
   {
     slug: "skills-for-an-ai-powered-world", category: "Artificial Intelligence",
+    searchDescription: "Practice four habits for checking an AI-generated answer. Define the decision, trace the evidence and explain the result before someone acts on it.",
     title: "The skills that matter in an AI-powered world",
     description: "Four habits for checking an AI answer before someone acts on it.",
     image: "light-network", alt: "Fiber-optic strands carrying points of light against a dark background",
@@ -14,6 +15,7 @@ export const guides = [
   },
   {
     slug: "roadmap-to-a-career-in-data", category: "Career Development",
+    searchDescription: "Turn a business question into an analytics portfolio project. Show how you investigated the data, checked your findings and communicated a decision.",
     title: "Your roadmap to a career in data",
     description: "Turn one business question into a project you can walk through in an interview.",
     image: "data-career", alt: "A professional reviewing work on a laptop beside an office window",
@@ -27,6 +29,7 @@ export const guides = [
   },
   {
     slug: "beyond-prompting-ai-engineering", category: "Technology & Innovation",
+    searchDescription: "Follow a document assistant from prototype to service. Explore retrieval, access permissions, evaluation and deployment decisions that make an AI application useful.",
     title: "Beyond prompting: What it means to be an AI engineer",
     description: "Follow a document assistant from its first answer to a service a team can depend on.",
     image: "processor", alt: "A close view of the gold contacts on a computer processor",

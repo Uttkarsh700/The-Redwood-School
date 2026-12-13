@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
+import { PageSchema } from "@/components/search-schema";
+import { legal, metadataFor } from "@/lib/seo";
 import { connection } from "next/server";
 import { LegalCallout, LegalLayout, LegalPagination } from "@/components/legal/legal-layout";
 import s from "@/components/legal/legal.module.css";
 import { legalDetails, legalGroups, legalId, type LegalHeading } from "@/lib/data/legal";
 import { policies } from "./content";
 
-export const metadata: Metadata = {
-  title: "Redwood Legal Center | The Redwood School",
-  description: "Read Redwood’s privacy, website and enrollment policies and manage your cookie preferences.",
-  alternates: { canonical: "/policies" },
-  robots: process.env.NODE_ENV === "development" ? { index: false, follow: true } : undefined,
-};
+export const metadata = metadataFor(legal);
 
 const documents = [...legalGroups[0].entries, ...legalGroups[1].entries].map(entry => {
   const policy = policies[entry.id];
@@ -34,6 +30,7 @@ export default async function LegalCenterPage() {
   // Keep the build from freezing the policy state before production settings are available.
   await connection();
   return <LegalLayout headings={headings}>
+    <PageSchema page={legal} />
     <h1 className="sr-only">Redwood Legal Center</h1>
     {documents.map((doc, index) => <article key={doc.id} id={doc.id} tabIndex={-1} aria-labelledby={doc.id + "-title"} className={s.prose}>
       <h2 id={doc.id + "-title"}>{doc.label}</h2>

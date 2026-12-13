@@ -36,8 +36,8 @@ export function Case() {
       onKeyDown={e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); if (e.key === "ArrowRight") api?.scrollNext(); else api?.scrollPrev(); } }}>
       <ul className={s.logos}>{companies.map(name => <li key={name}><div className={s.logoTile}>
         {name === "Deloitte" ? <strong className={s.deloitte}>Deloitte<span>.</span></strong> :
-          wordmarks.has(name) ? <img className={s.wordmark} src={"/assets/companies/"+name.toLowerCase()+".svg"} alt={name}/> :
-          <><img src={"/assets/companies/"+name.toLowerCase()+".svg"} alt=""/><strong>{name}</strong></>}
+          wordmarks.has(name) ? <img loading="lazy" decoding="async" className={s.wordmark} src={"/assets/companies/"+name.toLowerCase()+".svg"} alt={name}/> :
+          <><img loading="lazy" decoding="async" src={"/assets/companies/"+name.toLowerCase()+".svg"} alt=""/><strong>{name}</strong></>}
       </div></li>)}</ul>
     </div>
   </div>;
