@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 import parser from "next/dist/compiled/node-html-parser/index.js";
 
-const canonicalOrigin = "https://www.theredwoodschool.com";
+const canonicalOrigin = "https://theredwoodschool.com";
 const args = process.argv.slice(2);
 const remote = args.find(value => !value.startsWith("--"));
 let base = remote && new URL(remote).origin;
@@ -49,6 +49,17 @@ async function documentAt(path) {
 
 async function run() {
   if (!base) await localServer();
+  if (base === canonicalOrigin) {
+    const home = await get("/", "HEAD");
+    if ([301, 308].includes(home.status)) {
+      const target = new URL(home.headers.get("location"), base);
+      const www = new URL(canonicalOrigin);
+      www.hostname = "www." + www.hostname;
+      assert.equal(target.href, www.href, "Unexpected homepage redirect");
+      console.warn(`Hosting redirects ${base} to ${target.origin}. Checking the served HTML against ${canonicalOrigin} canonicals.`);
+      base = target.origin;
+    }
+  }
   const sitemap = await get("/sitemap.xml"), robots = await get("/robots.txt"), llms = await get("/llms.txt");
   for (const [response, type] of [[sitemap, /xml/], [robots, /text\/plain/], [llms, /text\/plain/]]) {
     assert.equal(response.status, 200, response.url);
@@ -83,7 +94,12 @@ async function run() {
     if (!graph.has(from)) graph.set(from, new Set());
     graph.get(from).add(url.pathname + url.search);
   }
-  for (const match of directory.matchAll(/\]\(([^)]+)\)/g)) link(match[1], "/llms.txt");
+  for (const match of directory.matchAll(/\]\(([^)]+)\)/g)) {
+    const href = match[1];
+    if (href.startsWith("mailto:")) continue;
+    check(href.startsWith(canonicalOrigin + "/"), "Unexpected llms.txt URL " + href);
+    link(href, "/llms.txt");
+  }
   for (const url of urls) {
     const path = url.pathname;
     check(url.origin === canonicalOrigin && !url.search && !url.hash && !path.startsWith("/api/"), "Invalid sitemap URL " + url);
@@ -119,6 +135,8 @@ async function run() {
     for (const a of doc.querySelectorAll("a[href]")) link(a.getAttribute("href"), path);
     const nodes = doc.querySelectorAll('script[type="application/ld+json"]').flatMap(el => JSON.parse(el.innerHTML)["@graph"]);
     const types = nodes.map(n => n["@type"]);
+    check(nodes.some(n => n["@id"] === url.href + "#webpage" && n.url === url.href), path + " page schema URL");
+    check(nodes.every(n => n["@id"]?.startsWith(canonicalOrigin + "/")), path + " schema identifiers");
     check(types.includes("EducationalOrganization") && types.includes("WebSite"), path + " site schema");
     check(new Set(nodes.map(n => n["@id"])).size === nodes.length, path + " duplicate schema identifiers");
     if (path !== "/") check(types.includes("BreadcrumbList"), path + " breadcrumbs");

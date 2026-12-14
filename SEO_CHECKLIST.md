@@ -4,7 +4,7 @@
 
 - Give each indexable page one clear H1, useful introductory text and a unique search intent. Keep the page reachable from another public page using a normal link.
 - Register its real path, title, description and preview in `lib/seo.ts`. Export `metadataFor(page)` and render `PageSchema`. For a new standalone page, include it in `pages`. If a destination is just a section, link its existing fragment instead.
-- Keep canonical URLs on the verified HTTPS www origin. Preserve existing paths. Redirect retired paths permanently to a real equivalent, and remove them from the sitemap.
+- Keep canonical URLs on `https://theredwoodschool.com`. Preserve existing paths. Redirect retired paths permanently to a real equivalent, and remove them from the sitemap.
 - Check desktop and mobile layouts, keyboard access, accessible names and reduced-motion behavior. Use empty alt text for decorative images, meaningful alt text for informative images and intrinsic dimensions or a reserved aspect ratio.
 - Use an existing branded preview or register a unique `/share/` key. Social cards should be 1200 × 630 PNGs with descriptive alt text. Preload only the measured, above-the-fold image when justified.
 
@@ -27,4 +27,4 @@
 2. Review the rendered HTML, canonical, social preview PNG, alt text, breadcrumbs and schema. Test a missing URL and a missing article for real 404 responses. Confirm blog search results are noindex and still crawlable.
 3. Test the homepage, a course, blog article, FAQs and Legal Center on a narrow viewport and with keyboard navigation. Confirm optional trackers stay off with no consent. Rerun a mobile Lighthouse audit after changing the hero, fonts, major dependencies or navigation.
 4. Check `/sitemap.xml`, `/robots.txt` and `/llms.txt`. Keep CSS, JavaScript and public images crawlable. Change AI training rules only when Redwood makes an explicit policy decision.
-5. After deployment run `npm run seo:check -- https://www.theredwoodschool.com`. Submit the sitemap and use Search Console URL Inspection for representative URLs. Update the report with separate deployed and field results when available.
+5. After deployment run `npm run seo:check -- https://theredwoodschool.com`. Check the final hostname and use Search Console URL Inspection to compare selected and declared canonicals. Submit the sitemap and record deployed and field results when available.

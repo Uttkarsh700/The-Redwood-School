@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { articles, type Article } from "./data/blog";
 import { programs } from "./data/programs";
 
-export const origin = "https://www.theredwoodschool.com";
+export const origin = "https://theredwoodschool.com";
 export const brand = "The Redwood School";
 export const absolute = (path: string) => new URL(path, origin).href;
 export const preview = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development";
