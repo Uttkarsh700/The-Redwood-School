@@ -1,4 +1,6 @@
 import "./globals.css";
+import { Suspense } from "react";
+import { AdmissionsAttribution } from "@/components/admissions-attribution";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { SiteHeader } from "@/components/site-header";
@@ -25,6 +27,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <SiteSchema />
+        <Suspense fallback={null}><AdmissionsAttribution /></Suspense>
         {measurementId && <ConsentedAnalytics />}
         <div className="page">
           <SiteHeader />

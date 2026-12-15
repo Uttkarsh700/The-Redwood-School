@@ -8,6 +8,7 @@
     "seo:check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
     "dotted-map": "^2.2.3",
     "embla-carousel-react": "^8.6.0",
